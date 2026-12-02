@@ -1,0 +1,2235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1a0a14" />
+    <title>i love you babyy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Parisienne&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ==========================================================
+     0. RESET + ROOT
+     ======================================================== */
+        :root {
+            --gold: #f4d5a8;
+            --gold-soft: rgba(244, 213, 168, .55);
+            --ivory: #fdf1e6;
+            --ivory-soft: #fbe4d6;
+            --rose-soft: #e9b3c6;
+            --ink: #fff4f8;
+            --shadow-deep: 0 40px 110px rgba(0, 0, 0, .58);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            text-rendering: optimizeLegibility
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            color: var(--ink);
+            font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+            background: radial-gradient(circle at 50% 4%, #4d1c32 0%, #2b1021 32%, #140811 64%, #060203 100%);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 16% 20%, rgba(255, 165, 200, .10), transparent 32%),
+                radial-gradient(circle at 84% 14%, rgba(255, 220, 240, .07), transparent 28%),
+                radial-gradient(circle at 50% 82%, rgba(160, 30, 80, .16), transparent 46%),
+                radial-gradient(ellipse at 50% 50%, transparent 42%, rgba(0, 0, 0, .55) 100%);
+            z-index: 0;
+        }
+
+        #fx {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            pointer-events: none;
+            z-index: 30;
+        }
+
+        main {
+            position: relative;
+            z-index: 2
+        }
+
+        /* ==========================================================
+     1. HERO (bouquet) — untouched
+     ========================================================== */
+        .hero {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: grid;
+            place-items: center;
+            padding: clamp(12px, 2vw, 24px) clamp(8px, 2vw, 16px) clamp(40px, 6vw, 70px);
+            position: relative;
+        }
+
+        #stage {
+            position: relative;
+            width: min(94vw, 820px, 82dvh);
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            filter: drop-shadow(0 48px 70px rgba(0, 0, 0, .46));
+            will-change: transform;
+            transform: translate3d(0, 0, 0);
+            transition: filter .6s ease, opacity 1.4s ease;
+            touch-action: manipulation;
+            opacity: 0;
+        }
+
+        #stage.loaded {
+            opacity: 1
+        }
+
+        #stage:hover {
+            filter: drop-shadow(0 52px 78px rgba(0, 0, 0, .5))
+        }
+
+        #bouquet {
+            display: block;
+            width: 100%;
+            height: auto;
+            overflow: visible
+        }
+
+        .hint {
+            position: absolute;
+            left: 50%;
+            bottom: -4%;
+            transform: translateX(-50%);
+            color: rgba(255, 228, 240, .55);
+            font-size: clamp(8.5px, 1.5vw, 10.5px);
+            letter-spacing: .34em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            animation: pulse 3.6s ease-in-out infinite;
+            user-select: none;
+            font-family: Georgia, serif;
+            pointer-events: none;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: .32
+            }
+
+            50% {
+                opacity: .9
+            }
+        }
+
+        .scroll-cue {
+            position: absolute;
+            left: 50%;
+            bottom: clamp(8px, 2vh, 18px);
+            transform: translateX(-50%);
+            color: rgba(255, 220, 235, .35);
+            font-size: clamp(8px, 1.4vw, 10px);
+            letter-spacing: .4em;
+            text-transform: uppercase;
+            font-family: Georgia, serif;
+            animation: cue 2.8s ease-in-out infinite;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        @keyframes cue {
+
+            0%,
+            100% {
+                opacity: .25;
+                transform: translate(-50%, 0)
+            }
+
+            50% {
+                opacity: .7;
+                transform: translate(-50%, 6px)
+            }
+        }
+
+        .twinkle {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: twinkle 4.2s ease-in-out infinite;
+            will-change: transform, opacity;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(.2) rotate(0deg)
+            }
+
+            45% {
+                opacity: 1;
+                transform: scale(1) rotate(30deg)
+            }
+        }
+
+        .glint {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: glint 6s ease-in-out infinite;
+        }
+
+        @keyframes glint {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(.4)
+            }
+
+            46% {
+                opacity: 0
+            }
+
+            53% {
+                opacity: .95;
+                transform: scale(1.2)
+            }
+
+            62% {
+                opacity: .1;
+                transform: scale(.7)
+            }
+        }
+
+        /* ==========================================================
+     2. LETTER — refined typography & presentation
+     ========================================================== */
+        .letter-section {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: grid;
+            place-items: center;
+            padding: clamp(40px, 6vw, 60px) clamp(14px, 3vw, 24px) clamp(80px, 10vw, 140px);
+            position: relative;
+            z-index: 40;
+        }
+
+        .letter {
+            position: relative;
+            width: min(760px, 100%);
+            padding: clamp(42px, 7vw, 90px) clamp(28px, 6vw, 84px);
+            border-radius: clamp(24px, 4vw, 40px);
+            background:
+                linear-gradient(155deg, rgba(78, 28, 50, .86), rgba(22, 8, 16, .93)),
+                radial-gradient(circle at 18% 6%, rgba(255, 195, 216, .16), transparent 42%),
+                radial-gradient(circle at 84% 96%, rgba(180, 60, 110, .10), transparent 46%);
+            box-shadow:
+                0 50px 120px rgba(0, 0, 0, .62),
+                0 0 0 1px rgba(255, 216, 232, .10),
+                0 0 90px rgba(200, 60, 110, .10),
+                inset 0 1px 0 rgba(255, 255, 255, .08),
+                inset 0 -1px 0 rgba(0, 0, 0, .35);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .letter::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg,
+                    rgba(255, 210, 228, .55),
+                    rgba(255, 150, 190, .10) 30%,
+                    rgba(255, 230, 244, .35) 55%,
+                    rgba(255, 150, 190, .08) 78%,
+                    rgba(255, 220, 240, .45));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            pointer-events: none;
+            animation: borderShift 9s ease-in-out infinite;
+            background-size: 200% 200%;
+            z-index: 2;
+        }
+
+        @keyframes borderShift {
+
+            0%,
+            100% {
+                background-position: 0% 50%
+            }
+
+            50% {
+                background-position: 100% 50%
+            }
+        }
+
+        .letter::after {
+            content: "";
+            position: absolute;
+            width: 520px;
+            height: 520px;
+            right: -240px;
+            top: -240px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 180, 208, .16), transparent 65%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .letter .texture {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            opacity: .06;
+            pointer-events: none;
+            z-index: 1;
+            background-image:
+                radial-gradient(circle at 20% 30%, #fff 0.6px, transparent 0.7px),
+                radial-gradient(circle at 70% 60%, #fff 0.5px, transparent 0.6px),
+                radial-gradient(circle at 40% 80%, #fff 0.4px, transparent 0.5px);
+            background-size: 11px 11px, 17px 17px, 23px 23px;
+            mix-blend-mode: overlay;
+        }
+
+        .ornament {
+            position: absolute;
+            width: clamp(28px, 5vw, 44px);
+            height: clamp(28px, 5vw, 44px);
+            color: var(--gold-soft);
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .ornament.tl {
+            top: clamp(12px, 1.8vw, 18px);
+            left: clamp(12px, 1.8vw, 18px)
+        }
+
+        .ornament.tr {
+            top: clamp(12px, 1.8vw, 18px);
+            right: clamp(12px, 1.8vw, 18px);
+            transform: scaleX(-1)
+        }
+
+        .ornament.bl {
+            bottom: clamp(12px, 1.8vw, 18px);
+            left: clamp(12px, 1.8vw, 18px);
+            transform: scaleY(-1)
+        }
+
+        .ornament.br {
+            bottom: clamp(12px, 1.8vw, 18px);
+            right: clamp(12px, 1.8vw, 18px);
+            transform: scale(-1, -1)
+        }
+
+        .ornament svg {
+            width: 100%;
+            height: 100%;
+            display: block
+        }
+
+        .wax {
+            position: absolute;
+            top: clamp(20px, 3.2vw, 30px);
+            right: clamp(20px, 3.2vw, 32px);
+            width: clamp(44px, 7vw, 56px);
+            height: clamp(44px, 7vw, 56px);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-family: "Parisienne", "Brush Script MT", cursive;
+            font-size: clamp(24px, 4.6vw, 32px);
+            color: #ffe0e9;
+            background: radial-gradient(circle at 34% 28%, #f0769b 0%, #c93870 30%, #8f1840 72%, #6d0e30 100%);
+            box-shadow:
+                0 10px 26px rgba(80, 10, 35, .6),
+                inset 0 3px 8px rgba(255, 220, 235, .35),
+                inset 0 -2px 6px rgba(60, 5, 25, .4);
+            transform: rotate(8deg);
+            animation: sealPulse 4.5s ease-in-out infinite;
+            z-index: 4;
+        }
+
+        @keyframes sealPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 10px 26px rgba(80, 10, 35, .6), inset 0 3px 8px rgba(255, 220, 235, .35), inset 0 -2px 6px rgba(60, 5, 25, .4), 0 0 0 0 rgba(232, 90, 135, 0);
+            }
+
+            50% {
+                box-shadow: 0 12px 32px rgba(80, 10, 35, .62), inset 0 3px 8px rgba(255, 220, 235, .4), inset 0 -2px 6px rgba(60, 5, 25, .4), 0 0 34px 6px rgba(232, 90, 135, .18);
+            }
+        }
+
+        /* ---- Typography ---- */
+        .eyebrow {
+            position: relative;
+            margin: 0 0 10px;
+            color: var(--rose-soft);
+            font-size: clamp(10px, 1.9vw, 11.5px);
+            letter-spacing: .42em;
+            text-transform: uppercase;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-weight: 500;
+            text-indent: .42em;
+            z-index: 3;
+            line-height: 1.4;
+        }
+
+        /* Floral flourish above heading */
+        .floral-flourish {
+            display: flex;
+            justify-content: center;
+            margin: 0 0 18px;
+            color: rgba(244, 213, 168, .65);
+            position: relative;
+            z-index: 3;
+            line-height: 0;
+        }
+
+        .floral-flourish svg {
+            width: clamp(120px, 24vw, 160px);
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 2px 6px rgba(200, 80, 120, .15));
+        }
+
+        h1#letter-h1 {
+            position: relative;
+            margin: 0 0 clamp(20px, 3.6vw, 30px);
+            font-family: "Parisienne", "Brush Script MT", "Lucida Handwriting", cursive;
+            font-size: clamp(2.55rem, 8vw, 5.2rem);
+            line-height: 1.05;
+            font-weight: 400;
+            color: #fff1e2;
+            text-shadow:
+                0 0 32px rgba(255, 190, 215, .35),
+                0 6px 24px rgba(255, 110, 155, .22);
+            z-index: 3;
+            padding: 0 .05em;
+        }
+
+        @supports ((-webkit-background-clip:text) or (background-clip:text)) {
+            h1#letter-h1 {
+                background: linear-gradient(180deg, #fff7ea 0%, #ffe4d8 48%, #f9c4d2 100%);
+                -webkit-background-clip: text;
+                background-clip: text;
+                -webkit-text-fill-color: transparent;
+                color: transparent;
+                text-shadow: none;
+                filter: drop-shadow(0 4px 22px rgba(255, 150, 180, .28));
+            }
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin: 0 0 clamp(24px, 4vw, 34px);
+            color: var(--gold-soft);
+            font-size: clamp(13px, 2.4vw, 15px);
+            z-index: 3;
+            position: relative;
+            line-height: 1;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            height: 1px;
+            width: clamp(44px, 9vw, 82px);
+            background: linear-gradient(90deg, transparent, rgba(244, 213, 168, .5), transparent);
+        }
+
+        .letter p {
+            position: relative;
+            margin: 0 0 1.5em;
+            color: var(--ivory);
+            font-size: clamp(1.06rem, 2.35vw, 1.22rem);
+            line-height: 2;
+            letter-spacing: .012em;
+            font-weight: 400;
+            z-index: 3;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+            overflow-wrap: break-word;
+            text-wrap: pretty;
+        }
+
+        .letter p:last-of-type {
+            margin-bottom: 0
+        }
+
+        .letter p strong {
+            color: #fff8f0;
+            font-weight: 600
+        }
+
+        .signature {
+            margin-top: clamp(34px, 5vw, 46px) !important;
+            text-align: right;
+            font-family: "Parisienne", "Brush Script MT", cursive;
+            font-size: clamp(1.9rem, 4.8vw, 2.9rem) !important;
+            line-height: 1.4 !important;
+            color: #ffd6e2 !important;
+        }
+
+        .signature .sig-name {
+            display: inline-block;
+            background: linear-gradient(90deg, #ffd6e2, #fff0f6, #ffc8dd, #ffd6e2);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: sigShine 4s linear infinite;
+        }
+
+        @keyframes sigShine {
+            0% {
+                background-position: 0% center
+            }
+
+            100% {
+                background-position: 200% center
+            }
+        }
+
+        /* Reveal (paragraphs, dividers, heading) — single gentle fade-up */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition:
+                opacity 1.15s cubic-bezier(.2, .7, .2, 1),
+                transform 1.15s cubic-bezier(.2, .7, .2, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal.in {
+            opacity: 1;
+            transform: none
+        }
+
+        h1#letter-h1.reveal {
+            transform: translateY(26px)
+        }
+
+        h1#letter-h1.reveal.in {
+            transform: none
+        }
+
+        /* ==========================================================
+     3. RESPONSIVE
+     ========================================================== */
+        @media (max-width:460px) {
+            .letter {
+                padding: clamp(34px, 8vw, 46px) clamp(20px, 5.5vw, 28px);
+                border-radius: 22px;
+            }
+
+            .letter p {
+                font-size: 1.02rem;
+                line-height: 1.9;
+                margin-bottom: 1.4em;
+            }
+
+            h1#letter-h1 {
+                font-size: clamp(2.1rem, 10vw, 2.8rem);
+                margin-bottom: 18px
+            }
+
+            .eyebrow {
+                letter-spacing: .32em;
+                text-indent: .32em;
+                font-size: 9.5px
+            }
+
+            .floral-flourish {
+                margin-bottom: 14px
+            }
+
+            .floral-flourish svg {
+                width: min(56vw, 130px)
+            }
+
+            .divider {
+                margin-bottom: 22px
+            }
+
+            .signature {
+                font-size: clamp(1.7rem, 7vw, 2.3rem) !important;
+                margin-top: 28px !important
+            }
+
+            .wax {
+                width: 38px;
+                height: 38px;
+                font-size: 21px;
+                top: 14px;
+                right: 14px
+            }
+
+            .ornament {
+                width: 22px;
+                height: 22px
+            }
+
+            .hint {
+                bottom: -5.5%;
+                letter-spacing: .2em
+            }
+        }
+
+        @media (max-width:340px) {
+            .letter {
+                padding: 28px 16px;
+                border-radius: 18px
+            }
+
+            .letter p {
+                font-size: .98rem;
+                line-height: 1.86;
+                margin-bottom: 1.3em
+            }
+
+            h1#letter-h1 {
+                font-size: 1.95rem
+            }
+
+            .eyebrow {
+                font-size: 9px;
+                letter-spacing: .28em;
+                text-indent: .28em
+            }
+
+            .signature {
+                font-size: 1.55rem !important
+            }
+
+            .wax {
+                width: 34px;
+                height: 34px;
+                font-size: 19px;
+                top: 12px;
+                right: 12px
+            }
+
+            .ornament {
+                width: 18px;
+                height: 18px
+            }
+        }
+
+        @media (max-width:560px) {
+            .scroll-cue {
+                display: none
+            }
+
+            .hero {
+                padding-bottom: 24px
+            }
+        }
+
+        @media (max-height:500px) and (orientation:landscape) {
+            #stage {
+                width: min(65vw, 60dvh)
+            }
+
+            .hint {
+                display: none
+            }
+
+            .scroll-cue {
+                display: none
+            }
+
+            .hero {
+                padding: 12px
+            }
+
+            .letter-section {
+                padding-top: 24px;
+                padding-bottom: 60px
+            }
+
+            .letter {
+                padding: 36px 40px
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .hint,
+            .twinkle,
+            .glint,
+            .wax,
+            .scroll-cue,
+            .signature .sig-name {
+                animation: none
+            }
+
+            .reveal,
+            h1#letter-h1.reveal {
+                transition-duration: .01s;
+                transform: none;
+                opacity: 1
+            }
+
+            #stage {
+                transition: none;
+                opacity: 1
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="fx" aria-hidden="true"></canvas>
+
+    <main>
+        <section class="hero">
+            <div id="stage" title="Touch the bouquet ✦" role="button" tabindex="0"
+                aria-label="A bouquet of lilies. Touch to make it shine.">
+                <svg id="bouquet" viewBox="0 0 900 1000" preserveAspectRatio="xMidYMid meet" role="img"
+                    aria-label="A hand-crafted bouquet of lilies for my princess"></svg>
+                <div class="hint">i love you sooooo muchhhh my little babyyyy</div>
+            </div>
+            <div class="scroll-cue">scroll for my letter babyyy</div>
+        </section>
+
+        <section class="letter-section">
+            <article class="letter" id="letter">
+                <div class="texture" aria-hidden="true"></div>
+
+                <div class="ornament tl" aria-hidden="true">
+                    <svg viewBox="0 0 60 60">
+                        <path d="M 8,8 L 8,22 M 8,8 L 22,8 M 8,8 Q 14,14 12,18 M 8,8 Q 14,8 18,12" stroke="currentColor"
+                            fill="none" stroke-width="1.2" stroke-linecap="round" />
+                        <circle cx="8" cy="8" r="1.6" fill="currentColor" />
+                        <circle cx="20" cy="20" r="0.9" fill="currentColor" opacity="0.6" />
+                    </svg>
+                </div>
+                <div class="ornament tr" aria-hidden="true">
+                    <svg viewBox="0 0 60 60">
+                        <path d="M 8,8 L 8,22 M 8,8 L 22,8 M 8,8 Q 14,14 12,18 M 8,8 Q 14,8 18,12" stroke="currentColor"
+                            fill="none" stroke-width="1.2" stroke-linecap="round" />
+                        <circle cx="8" cy="8" r="1.6" fill="currentColor" />
+                        <circle cx="20" cy="20" r="0.9" fill="currentColor" opacity="0.6" />
+                    </svg>
+                </div>
+                <div class="ornament bl" aria-hidden="true">
+                    <svg viewBox="0 0 60 60">
+                        <path d="M 8,8 L 8,22 M 8,8 L 22,8 M 8,8 Q 14,14 12,18 M 8,8 Q 14,8 18,12" stroke="currentColor"
+                            fill="none" stroke-width="1.2" stroke-linecap="round" />
+                        <circle cx="8" cy="8" r="1.6" fill="currentColor" />
+                        <circle cx="20" cy="20" r="0.9" fill="currentColor" opacity="0.6" />
+                    </svg>
+                </div>
+                <div class="ornament br" aria-hidden="true">
+                    <svg viewBox="0 0 60 60">
+                        <path d="M 8,8 L 8,22 M 8,8 L 22,8 M 8,8 Q 14,14 12,18 M 8,8 Q 14,8 18,12" stroke="currentColor"
+                            fill="none" stroke-width="1.2" stroke-linecap="round" />
+                        <circle cx="8" cy="8" r="1.6" fill="currentColor" />
+                        <circle cx="20" cy="20" r="0.9" fill="currentColor" opacity="0.6" />
+                    </svg>
+                </div>
+
+                <div class="wax" aria-hidden="true">B</div>
+
+                <p class="eyebrow reveal">For my princess</p>
+
+                <div class="floral-flourish reveal" aria-hidden="true">
+                    <svg viewBox="0 0 140 16" fill="none" stroke="currentColor" stroke-linecap="round">
+                        <!-- Left vine -->
+                        <path d="M 8 8 C 25 5, 45 11, 60 8" stroke-width="0.8" opacity="0.55" fill="none" />
+                        <!-- Left leaf -->
+                        <path d="M 32 7 C 32 3, 37 2, 40 4 C 38 8, 34 9, 32 7 Z" fill="currentColor" stroke="none"
+                            opacity="0.45" />
+                        <!-- Center flower -->
+                        <circle cx="70" cy="8" r="2.4" fill="currentColor" stroke="none" opacity="0.55" />
+                        <circle cx="70" cy="8" r="1" fill="#ffd5e2" stroke="none" opacity="0.95" />
+                        <circle cx="70" cy="3.4" r="1.1" fill="currentColor" stroke="none" opacity="0.4" />
+                        <circle cx="70" cy="12.6" r="1.1" fill="currentColor" stroke="none" opacity="0.4" />
+                        <circle cx="65.4" cy="8" r="1.1" fill="currentColor" stroke="none" opacity="0.4" />
+                        <circle cx="74.6" cy="8" r="1.1" fill="currentColor" stroke="none" opacity="0.4" />
+                        <!-- Right vine -->
+                        <path d="M 80 8 C 95 11, 115 5, 132 8" stroke-width="0.8" opacity="0.55" fill="none" />
+                        <!-- Right leaf -->
+                        <path d="M 108 9 C 108 13, 103 14, 100 12 C 102 8, 106 7, 108 9 Z" fill="currentColor"
+                            stroke="none" opacity="0.45" />
+                    </svg>
+                </div>
+
+                <h1 id="letter-h1" class="reveal" aria-label="My princess ♡">My princess ♡</h1>
+
+                <div class="divider reveal">B</div>
+
+                <p class="reveal" data-words="1">
+                    My princess, I am truly, deeply sorry. I know how excited you were for January 4 because you
+                    believed I remembered your birthday. When I couldn't remember it, I made you feel that something so
+                    important to you wasn't important to me. I understand why that hurt you, and I wish I had been more
+                    thoughtful.
+                </p>
+
+                <p class="reveal" data-words="1">
+                    I don't want to make excuses or keep saying sorry without showing you that I mean it. I know you've
+                    had to accept my apologies before, and I don't want you to feel that your forgiveness is something I
+                    take for granted.
+                </p>
+
+                <p class="reveal" data-words="1">
+                    I promise, from the bottom of my heart, that it will never happen again. You shouldn't have to
+                    remind me. I want my actions to show you that I care.
+                </p>
+
+                <p class="reveal" data-words="1">
+                    Your birthday is still coming, babyyy, and I genuinely want January 4 to be a very beautiful day for
+                    youu. You deserve to feel remembered, appreciated, and special.
+                </p>
+
+                <p class="reveal" data-words="1">
+                    I made this little bouquet especially for you because I know how much you love flowers. I hope it
+                    brings a little happiness to your heart.
+                </p>
+
+                <p class="reveal" data-words="1">
+                    I love you sooooo muchhh, my babyyy. I'm truly grateful to Allah for bringing you into my life.
+                </p>
+
+                <p class="reveal" data-words="1">
+                    I'm not asking you to forgive me right away. I just want you to know that I understand, I'm
+                    genuinely sorry, and I want to do better.
+                </p>
+
+                <p class="signature reveal">With all my love,<br><span class="sig-name">Taha ♡</span></p>
+
+                <div class="divider reveal">♡</div>
+            </article>
+        </section>
+    </main>
+
+    <script>
+        (() => {
+            "use strict";
+
+            /* ==========================================================
+               0. CONSTANTS + HELPERS
+               ========================================================== */
+            const NS = "http://www.w3.org/2000/svg";
+            const svg = document.getElementById("bouquet");
+            const stage = document.getElementById("stage");
+            const W = 900, H = 1000;
+            const B = { x: 450, y: 700 };
+
+            const el = (tag, attrs) => {
+                const n = document.createElementNS(NS, tag);
+                if (attrs) for (const k in attrs) n.setAttribute(k, attrs[k]);
+                return n;
+            };
+
+            const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+
+            const easeOutBack = (x) => {
+                const c1 = 1.70158, c3 = c1 + 1;
+                return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+            };
+
+            const mulberry32 = (a) => () => {
+                a |= 0; a = (a + 0x6D2B79F5) | 0;
+                let t = Math.imul(a ^ (a >>> 15), 1 | a);
+                t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+
+            const rand = (a, b) => a + Math.random() * (b - a);
+
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const isSmall = window.innerWidth < 720;
+
+            /* ==========================================================
+               1. PALETTES
+               ========================================================== */
+            const PALETTES = [
+                {
+                    stops: [
+                        [0.00, "#8a9636"], [0.05, "#bcc96c"], [0.14, "#eeefc0"],
+                        [0.30, "#fffdf2"], [0.50, "#fffaf5"], [0.70, "#fdecef"],
+                        [0.86, "#f8d0dd"], [0.95, "#efb3c8"], [1.00, "#e39ab2"]
+                    ],
+                    throat: "#8a9c3a", throatDeep: "#6f7f24",
+                    speck: null, filament: "#fdf8e8",
+                    veinDark: "rgba(180,140,150,0.32)", edge: "rgba(200,140,165,0.38)",
+                    anther: ["#ffd89a", "#e39a44", "#a9511a"]
+                },
+                {
+                    stops: [
+                        [0.00, "#a5a04c"], [0.05, "#e4d99c"], [0.14, "#fcf2d6"],
+                        [0.30, "#fff4f6"], [0.50, "#ffe4ec"], [0.68, "#ffc9dc"],
+                        [0.83, "#fda8c4"], [0.93, "#f487a9"], [1.00, "#e26c92"]
+                    ],
+                    throat: "#b0427a", throatDeep: "#8a2860",
+                    speck: "#a83468", filament: "#fdf3e3",
+                    veinDark: "rgba(190,90,130,0.34)", edge: "rgba(215,120,155,0.40)",
+                    anther: ["#ffd08e", "#d4762c", "#8f3c11"]
+                },
+                {
+                    stops: [
+                        [0.00, "#b7a44e"], [0.05, "#eedd9e"], [0.13, "#ffe6ee"],
+                        [0.28, "#ffc6d9"], [0.46, "#fa9dbc"], [0.64, "#f0729f"],
+                        [0.80, "#dd4a83"], [0.92, "#bd2465"], [1.00, "#9e1450"]
+                    ],
+                    throat: "#6c1034", throatDeep: "#4e0824",
+                    speck: "#5c0c2c", filament: "#fbeeda",
+                    veinDark: "rgba(120,20,60,0.40)", edge: "rgba(150,40,85,0.44)",
+                    anther: ["#ffd292", "#cf6a24", "#7d330d"]
+                },
+                {
+                    stops: [
+                        [0.00, "#8a7a34"], [0.06, "#d6c47c"], [0.16, "#f8edc2"],
+                        [0.34, "#fffaf0"], [0.52, "#fff3e3"], [0.70, "#fbe0c4"],
+                        [0.84, "#f5c79c"], [0.94, "#e8a877"], [1.00, "#d18b58"]
+                    ],
+                    throat: "#8e4a1c", throatDeep: "#6b3210",
+                    speck: "#a8622e", filament: "#fdf6e6",
+                    veinDark: "rgba(170,120,80,0.34)", edge: "rgba(190,140,100,0.38)",
+                    anther: ["#ffd490", "#c96a1c", "#7a360c"]
+                }
+            ];
+
+            /* ==========================================================
+               2. DEFS
+               ========================================================== */
+            const defs = el("defs");
+            svg.appendChild(defs);
+
+            const stemG = el("linearGradient", { id: "stemGrad", x1: "0", y1: "0", x2: "0.45", y2: "1" });
+            [[0, "#b6dd97"], [0.22, "#7bb268"], [0.48, "#4f8f52"], [0.74, "#2f6b41"], [1, "#1a4128"]]
+                .forEach(([o, c]) => stemG.appendChild(el("stop", { offset: o, "stop-color": c })));
+            defs.appendChild(stemG);
+
+            const leafG = el("linearGradient", { id: "leafGrad", x1: "0.1", y1: "0", x2: "0.55", y2: "1" });
+            [[0, "#a8d68d"], [0.20, "#7cb567"], [0.46, "#4f8f52"], [0.72, "#327247"], [1, "#1c4529"]]
+                .forEach(([o, c]) => leafG.appendChild(el("stop", { offset: o, "stop-color": c })));
+            defs.appendChild(leafG);
+
+            const paperG = el("linearGradient", { id: "paperGrad", x1: "0", y1: "0", x2: "1", y2: "0.55" });
+            [[0, "#fde9ee"], [0.18, "#f7d3dd"], [0.42, "#eeb4c6"], [0.68, "#dd93ab"], [0.86, "#c7728f"], [1, "#a9556f"]]
+                .forEach(([o, c]) => paperG.appendChild(el("stop", { offset: o, "stop-color": c })));
+            defs.appendChild(paperG);
+
+            const paperSheen = el("linearGradient", { id: "paperSheen", x1: "0", y1: "0", x2: "1", y2: "1" });
+            [[0, "rgba(255,255,255,0.55)"], [0.22, "rgba(255,255,255,0.06)"], [0.44, "rgba(255,255,255,0.30)"],
+            [0.66, "rgba(255,255,255,0.02)"], [1, "rgba(120,40,70,0.18)"]]
+                .forEach(([o, c]) => paperSheen.appendChild(el("stop", { offset: o, "stop-color": c })));
+            defs.appendChild(paperSheen);
+
+            const ribbonG = el("linearGradient", { id: "ribbonGrad", x1: "0.1", y1: "0", x2: "0.9", y2: "1" });
+            [[0, "#fff4f7"], [0.16, "#ffd6e3"], [0.36, "#f6a8c0"], [0.58, "#e07b9d"], [0.78, "#c14f78"], [1, "#8f2249"]]
+                .forEach(([o, c]) => ribbonG.appendChild(el("stop", { offset: o, "stop-color": c })));
+            defs.appendChild(ribbonG);
+
+            const ribbonShine = el("linearGradient", { id: "ribbonShine", x1: "0", y1: "0", x2: "1", y2: "0.4" });
+            [[0, "rgba(255,255,255,0.7)"], [0.3, "rgba(255,255,255,0.1)"],
+            [0.55, "rgba(255,255,255,0.55)"], [0.8, "rgba(255,255,255,0.05)"], [1, "rgba(255,255,255,0.35)"]]
+                .forEach(([o, c]) => ribbonShine.appendChild(el("stop", { offset: o, "stop-color": c })));
+            defs.appendChild(ribbonShine);
+
+            PALETTES.forEach((p, i) => {
+                const rg = el("radialGradient", { id: `petal${i}`, cx: "0.5", cy: "1.01", r: "1.06", fx: "0.5", fy: "1.01" });
+                p.stops.forEach(([o, c]) => rg.appendChild(el("stop", { offset: o, "stop-color": c })));
+                defs.appendChild(rg);
+
+                const th = el("radialGradient", { id: `throat${i}`, cx: "0.5", cy: "0.5", r: "0.5" });
+                th.appendChild(el("stop", { offset: "0", "stop-color": p.throatDeep, "stop-opacity": "0.95" }));
+                th.appendChild(el("stop", { offset: "0.30", "stop-color": p.throat, "stop-opacity": "0.62" }));
+                th.appendChild(el("stop", { offset: "0.68", "stop-color": p.throat, "stop-opacity": "0.18" }));
+                th.appendChild(el("stop", { offset: "1", "stop-color": p.throat, "stop-opacity": "0" }));
+                defs.appendChild(th);
+
+                const an = el("linearGradient", { id: `anther${i}`, x1: "0", y1: "0", x2: "0.35", y2: "1" });
+                p.anther.forEach((c, k) => an.appendChild(el("stop", { offset: k / (p.anther.length - 1), "stop-color": c })));
+                defs.appendChild(an);
+            });
+
+            const sheenG = el("linearGradient", { id: "sheen", x1: "0.08", y1: "0", x2: "0.92", y2: "1" });
+            [[0, "0"], [0.26, "0.40"], [0.44, "0.05"], [0.62, "0.24"], [0.82, "0.02"], [1, "0"]]
+                .forEach(([o, op]) => sheenG.appendChild(el("stop", { offset: o, "stop-color": "#ffffff", "stop-opacity": op })));
+            defs.appendChild(sheenG);
+
+            const glossG = el("radialGradient", { id: "glossGrad", cx: "0.5", cy: "0.5", r: "0.5" });
+            [[0, "rgba(255,255,255,0.95)"], [0.45, "rgba(255,255,255,0.35)"], [1, "rgba(255,255,255,0)"]]
+                .forEach(([o, c]) => glossG.appendChild(el("stop", { offset: o, "stop-color": c })));
+            defs.appendChild(glossG);
+
+            const headShadow = el("radialGradient", { id: "headShadow" });
+            [[0, "rgba(52,10,28,0.48)"], [0.45, "rgba(52,10,28,0.22)"], [0.75, "rgba(52,10,28,0.06)"], [1, "rgba(52,10,28,0)"]]
+                .forEach(([o, c]) => headShadow.appendChild(el("stop", { offset: o, "stop-color": c })));
+            defs.appendChild(headShadow);
+
+            const haloG = el("radialGradient", { id: "halo" });
+            [[0, "rgba(255,170,205,0.34)"], [0.34, "rgba(226,90,145,0.15)"], [0.7, "rgba(180,50,100,0.05)"], [1, "rgba(180,50,100,0)"]]
+                .forEach(([o, c]) => haloG.appendChild(el("stop", { offset: o, "stop-color": c })));
+            defs.appendChild(haloG);
+
+            const groundG = el("radialGradient", { id: "groundGrad" });
+            [[0, "rgba(8,1,5,0.62)"], [0.45, "rgba(8,1,5,0.28)"], [0.75, "rgba(8,1,5,0.07)"], [1, "rgba(8,1,5,0)"]]
+                .forEach(([o, c]) => groundG.appendChild(el("stop", { offset: o, "stop-color": c })));
+            defs.appendChild(groundG);
+
+            const flashG = el("radialGradient", { id: "flashGrad" });
+            [[0, "rgba(255,255,255,0.95)"], [0.24, "rgba(255,235,245,0.55)"], [0.55, "rgba(255,190,220,0.16)"], [1, "rgba(255,180,215,0)"]]
+                .forEach(([o, c]) => flashG.appendChild(el("stop", { offset: o, "stop-color": c })));
+            defs.appendChild(flashG);
+
+            const starG = el("radialGradient", { id: "starGrad" });
+            [[0, "rgba(255,255,255,1)"], [0.3, "rgba(255,240,250,0.7)"], [0.65, "rgba(255,205,230,0.18)"], [1, "rgba(255,190,220,0)"]]
+                .forEach(([o, c]) => starG.appendChild(el("stop", { offset: o, "stop-color": c })));
+            defs.appendChild(starG);
+
+            /* ==========================================================
+               3. PETAL PATHS
+               ========================================================== */
+            function lilyPetalPath(L, Wd, curl) {
+                const hw = Wd / 2;
+                const c = curl;
+                return `M 0,0
+      C ${(-hw * 0.10).toFixed(1)},${(-L * 0.05).toFixed(1)} ${(-hw * 0.50).toFixed(1)},${(-L * 0.20).toFixed(1)} ${(-hw * 0.90).toFixed(1)},${(-L * 0.42).toFixed(1)}
+      C ${(-hw * 1.05).toFixed(1)},${(-L * 0.55).toFixed(1)} ${(-hw * 0.98).toFixed(1)},${(-L * 0.72).toFixed(1)} ${(-hw * 0.62 + c * 0.4).toFixed(1)},${(-L * 0.88).toFixed(1)}
+      C ${(-hw * 0.30 + c * 0.7).toFixed(1)},${(-L * 0.96).toFixed(1)} ${(-hw * 0.08 + c * 0.95).toFixed(1)},${(-L * 0.99).toFixed(1)} ${c.toFixed(1)},${(-L).toFixed(1)}
+      C ${(hw * 0.08 + c * 0.95).toFixed(1)},${(-L * 0.99).toFixed(1)} ${(hw * 0.30 + c * 0.7).toFixed(1)},${(-L * 0.96).toFixed(1)} ${(hw * 0.62 + c * 0.4).toFixed(1)},${(-L * 0.88).toFixed(1)}
+      C ${(hw * 0.98).toFixed(1)},${(-L * 0.72).toFixed(1)} ${(hw * 1.05).toFixed(1)},${(-L * 0.55).toFixed(1)} ${(hw * 0.90).toFixed(1)},${(-L * 0.42).toFixed(1)}
+      C ${(hw * 0.50).toFixed(1)},${(-L * 0.20).toFixed(1)} ${(hw * 0.10).toFixed(1)},${(-L * 0.05).toFixed(1)} 0,0 Z`;
+            }
+
+            function frecklePath(L, hw, seed) {
+                const rnd = mulberry32(seed);
+                let d = "";
+                for (let i = 0; i < 9; i++) {
+                    const t = 0.08 + rnd() * 0.38;
+                    const halfWHere = hw * Math.pow(Math.sin(t * Math.PI * 0.92), 0.82);
+                    const spread = halfWHere * 0.68;
+                    const cx = (rnd() * 2 - 1) * spread;
+                    const cy = -L * t;
+                    const r = 0.9 + rnd() * 1.1;
+                    d += `M ${(cx - r).toFixed(1)} ${cy.toFixed(1)} `;
+                    d += `a ${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(r * 2).toFixed(1)} 0 `;
+                    d += `a ${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(-r * 2).toFixed(1)} 0 `;
+                }
+                return d;
+            }
+
+            function veinPath(L, hw, curl) {
+                let d = "";
+                const offsets = [-0.55, -0.25, 0, 0.25, 0.55];
+                offsets.forEach((k) => {
+                    const ox = k * hw;
+                    d += `M 0,0 C ${(ox * 0.30).toFixed(1)},${(-L * 0.30).toFixed(1)} ${(ox * 0.80).toFixed(1)},${(-L * 0.65).toFixed(1)} ${(ox * 1.00 + curl * 0.3).toFixed(1)},${(-L * 0.88).toFixed(1)} `;
+                });
+                return d;
+            }
+
+            /* ==========================================================
+               4. BUILD ONE PETAL
+               ========================================================== */
+            function buildPetal(L, angleDeg, pal, palIdx, opts) {
+                const rnd = mulberry32(opts.seed || 1);
+                const hw = L * (opts.aspect || 0.20);
+                const curl = opts.curl || 0;
+                const isFront = !!opts.freckles;
+
+                const outer = el("g", { transform: `rotate(${angleDeg.toFixed(2)})` });
+
+                const wob = el("g", { class: "petal-wobble" });
+                wob.style.setProperty("--w", (0.15 + rnd() * 0.20).toFixed(2) + "deg");
+                wob.style.setProperty("--d", (rnd() * 4.5).toFixed(2) + "s");
+                outer.appendChild(wob);
+
+                const d = lilyPetalPath(L, hw * 2, curl);
+
+                wob.appendChild(el("ellipse", {
+                    cx: 0, cy: -L * 0.14,
+                    rx: (hw * 0.85).toFixed(1), ry: (L * 0.16).toFixed(1),
+                    fill: `url(#throat${palIdx})`, opacity: "0.60"
+                }));
+
+                wob.appendChild(el("path", { d, fill: `url(#petal${palIdx})` }));
+
+                if (isFront && pal.speck) {
+                    wob.appendChild(el("path", {
+                        d: frecklePath(L, hw, opts.seed + 17),
+                        fill: pal.speck,
+                        opacity: "0.55"
+                    }));
+                }
+
+                wob.appendChild(el("path", {
+                    d: veinPath(L, hw, curl),
+                    fill: "none",
+                    stroke: pal.veinDark,
+                    "stroke-width": (L * 0.006).toFixed(2),
+                    "stroke-linecap": "round",
+                    opacity: "0.42"
+                }));
+
+                wob.appendChild(el("ellipse", {
+                    cx: (-hw * 0.14).toFixed(1),
+                    cy: (-L * 0.52).toFixed(1),
+                    rx: (hw * 0.22).toFixed(1),
+                    ry: (L * 0.14).toFixed(1),
+                    fill: "url(#glossGrad)",
+                    opacity: "0.55",
+                    transform: `rotate(-10 ${(-hw * 0.14).toFixed(1)} ${(-L * 0.52).toFixed(1)})`
+                }));
+
+                const sheen = el("path", {
+                    d, fill: "url(#sheen)",
+                    opacity: "0.62",
+                    class: "sheen"
+                });
+                sheen.style.animationDelay = (rnd() * 5).toFixed(2) + "s";
+                wob.appendChild(sheen);
+
+                wob.appendChild(el("path", {
+                    d: `M ${(-hw * 0.10).toFixed(1)},${(-L * 0.05).toFixed(1)} ` +
+                        `C ${(-hw * 0.50).toFixed(1)},${(-L * 0.20).toFixed(1)} ${(-hw * 0.90).toFixed(1)},${(-L * 0.42).toFixed(1)} ${(-hw * 1.05).toFixed(1)},${(-L * 0.55).toFixed(1)} ` +
+                        `C ${(-hw * 0.98).toFixed(1)},${(-L * 0.72).toFixed(1)} ${(-hw * 0.62 + curl * 0.4).toFixed(1)},${(-L * 0.88).toFixed(1)} ${(-hw * 0.30 + curl * 0.7).toFixed(1)},${(-L * 0.96).toFixed(1)}`,
+                    fill: "none",
+                    stroke: "rgba(255,240,250,0.30)",
+                    "stroke-width": "1.1",
+                    "stroke-linecap": "round"
+                }));
+
+                wob.appendChild(el("path", {
+                    d, fill: "none",
+                    stroke: pal.edge,
+                    "stroke-width": "0.85",
+                    opacity: "0.85"
+                }));
+
+                return outer;
+            }
+
+            /* ==========================================================
+               5. LEAVES + HELPERS
+               ========================================================== */
+            function leafPath(L, Wd) {
+                return `M 0,0 ` +
+                    `C ${(-0.22 * Wd).toFixed(1)},${(-0.10 * L).toFixed(1)} ${(-0.64 * Wd).toFixed(1)},${(-0.36 * L).toFixed(1)} ${(-0.56 * Wd).toFixed(1)},${(-0.64 * L).toFixed(1)} ` +
+                    `C ${(-0.50 * Wd).toFixed(1)},${(-0.84 * L).toFixed(1)} ${(-0.20 * Wd).toFixed(1)},${(-0.95 * L).toFixed(1)} 0,${(-L).toFixed(1)} ` +
+                    `C ${(0.20 * Wd).toFixed(1)},${(-0.95 * L).toFixed(1)} ${(0.50 * Wd).toFixed(1)},${(-0.84 * L).toFixed(1)} ${(0.56 * Wd).toFixed(1)},${(-0.64 * L).toFixed(1)} ` +
+                    `C ${(0.64 * Wd).toFixed(1)},${(-0.36 * L).toFixed(1)} ${(0.22 * Wd).toFixed(1)},${(-0.10 * L).toFixed(1)} 0,0`;
+            }
+
+            function addLeaf(parent, x, y, angleDeg, L) {
+                const g = el("g", {
+                    transform: `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${angleDeg.toFixed(2)})`
+                });
+                const Wd = L * 0.205;
+                const d = leafPath(L, Wd);
+
+                g.appendChild(el("path", {
+                    d, fill: "url(#leafGrad)",
+                    stroke: "rgba(18,48,28,0.42)", "stroke-width": "0.7"
+                }));
+
+                g.appendChild(el("path", {
+                    d: `M 0,0 L 0,${(-L * 0.93).toFixed(2)}`,
+                    fill: "none", stroke: "rgba(225,255,210,0.32)", "stroke-width": "1.35"
+                }));
+
+                let vd = "";
+                for (let i = 1; i <= 3; i++) {
+                    const t = i * 0.21;
+                    const yv = -L * t;
+                    const sw = Wd * (0.30 + i * 0.06);
+                    vd += `M 0,${yv.toFixed(1)} C ${(-sw * 0.5).toFixed(1)},${(yv - L * 0.07).toFixed(1)} ${(-sw * 0.8).toFixed(1)},${(yv - L * 0.12).toFixed(1)} ${(-sw).toFixed(1)},${(yv - L * 0.19).toFixed(1)} `;
+                    vd += `M 0,${yv.toFixed(1)} C ${(sw * 0.5).toFixed(1)},${(yv - L * 0.07).toFixed(1)} ${(sw * 0.8).toFixed(1)},${(yv - L * 0.12).toFixed(1)} ${(sw).toFixed(1)},${(yv - L * 0.19).toFixed(1)} `;
+                }
+                g.appendChild(el("path", {
+                    d: vd, fill: "none", stroke: "rgba(225,255,210,0.16)", "stroke-width": "0.85"
+                }));
+
+                parent.appendChild(g);
+            }
+
+            function bezP(p0, p1, p2, p3, t) {
+                const mt = 1 - t;
+                const a = mt * mt * mt, b = 3 * mt * mt * t, c = 3 * mt * t * t, d = t * t * t;
+                return {
+                    x: a * p0.x + b * p1.x + c * p2.x + d * p3.x,
+                    y: a * p0.y + b * p1.y + c * p2.y + d * p3.y
+                };
+            }
+            function bezT(p0, p1, p2, p3, t) {
+                const mt = 1 - t;
+                return {
+                    x: 3 * mt * mt * (p1.x - p0.x) + 6 * mt * t * (p2.x - p1.x) + 3 * t * t * (p3.x - p2.x),
+                    y: 3 * mt * mt * (p1.y - p0.y) + 6 * mt * t * (p2.y - p1.y) + 3 * t * t * (p3.y - p2.y)
+                };
+            }
+
+            /* ==========================================================
+               6. STAMENS
+               ========================================================== */
+            function buildStamens(r, palIdx, rnd) {
+                const g = el("g");
+                const pal = PALETTES[palIdx];
+
+                let fD = "";
+                const tips = [];
+                for (let i = 0; i < 6; i++) {
+                    const ang = i * 60 + (rnd() - 0.5) * 20;
+                    const rad = (ang * Math.PI) / 180;
+                    const len = r * (0.56 + rnd() * 0.16);
+                    const bend = (rnd() - 0.5) * r * 0.16;
+
+                    const tipX = Math.sin(rad) * len;
+                    const tipY = -Math.cos(rad) * len;
+                    const ctrlX = Math.sin(rad) * len * 0.42 + Math.cos(rad) * bend;
+                    const ctrlY = -Math.cos(rad) * len * 0.42 + Math.sin(rad) * bend;
+
+                    fD += `M 0,0 Q ${ctrlX.toFixed(2)} ${ctrlY.toFixed(2)} ${tipX.toFixed(2)} ${tipY.toFixed(2)} `;
+                    tips.push({ x: tipX, y: tipY, ctrlX, ctrlY });
+                }
+
+                g.appendChild(el("path", {
+                    d: fD, fill: "none",
+                    stroke: pal.filament,
+                    "stroke-width": (r * 0.021).toFixed(2),
+                    "stroke-linecap": "round", opacity: "0.96"
+                }));
+
+                tips.forEach((tip) => {
+                    const dx = tip.x - tip.ctrlX;
+                    const dy = tip.y - tip.ctrlY;
+                    const a = (Math.atan2(dy, dx) * 180) / Math.PI;
+
+                    const ag = el("g", {
+                        transform: `translate(${tip.x.toFixed(2)} ${tip.y.toFixed(2)}) rotate(${a.toFixed(1)})`
+                    });
+
+                    const aw = r * 0.088, ah = r * 0.030, sep = r * 0.021;
+
+                    ag.appendChild(el("ellipse", { cx: 0, cy: -sep, rx: aw, ry: ah, fill: `url(#anther${palIdx})` }));
+                    ag.appendChild(el("ellipse", { cx: 0, cy: sep, rx: aw, ry: ah, fill: `url(#anther${palIdx})` }));
+
+                    let pd = "";
+                    for (let k = 0; k < 6; k++) {
+                        const cx = (rnd() * 2 - 1) * aw * 1.3;
+                        const cy = (rnd() * 2 - 1) * ah * 2.2;
+                        const pr = r * 0.0055 + rnd() * r * 0.006;
+                        pd += `M ${(cx - pr).toFixed(2)} ${cy.toFixed(2)} a ${pr.toFixed(2)} ${pr.toFixed(2)} 0 1 0 ${(pr * 2).toFixed(2)} 0 a ${pr.toFixed(2)} ${pr.toFixed(2)} 0 1 0 ${(-pr * 2).toFixed(2)} 0 `;
+                    }
+                    ag.appendChild(el("path", { d: pd, fill: "#8a3a10", opacity: "0.6" }));
+
+                    g.appendChild(ag);
+                });
+
+                const plen = r * 0.90;
+                g.appendChild(el("path", {
+                    d: `M 0,0 C ${(r * 0.018).toFixed(2)},${(-plen * 0.34).toFixed(2)} ${(-r * 0.028).toFixed(2)},${(-plen * 0.68).toFixed(2)} ${(r * 0.008).toFixed(2)},${(-plen).toFixed(2)}`,
+                    fill: "none", stroke: "#eae3bf",
+                    "stroke-width": (r * 0.020).toFixed(2), "stroke-linecap": "round"
+                }));
+
+                const sg = el("g", { transform: `translate(${(r * 0.008).toFixed(2)} ${(-plen).toFixed(2)})` });
+                for (let i = 0; i < 3; i++) {
+                    const a = i * 120;
+                    const rad = (a * Math.PI) / 180;
+                    const cx = Math.cos(rad) * r * 0.030;
+                    const cy = Math.sin(rad) * r * 0.030;
+                    sg.appendChild(el("ellipse", {
+                        cx: cx.toFixed(2), cy: cy.toFixed(2),
+                        rx: (r * 0.030).toFixed(2), ry: (r * 0.019).toFixed(2),
+                        fill: "#d6cb98",
+                        transform: `rotate(${a} ${cx.toFixed(2)} ${cy.toFixed(2)})`
+                    }));
+                }
+                sg.appendChild(el("circle", { cx: 0, cy: 0, r: (r * 0.020).toFixed(2), fill: "#f2ecc8" }));
+                g.appendChild(sg);
+
+                return g;
+            }
+
+            /* ==========================================================
+               7. LILY HEAD
+               ========================================================== */
+            function buildLilyHead(x, y, r, baseRot, palIdx, seed) {
+                const rnd = mulberry32(seed);
+                const pal = PALETTES[palIdx];
+
+                const headWrap = el("g");
+
+                headWrap.appendChild(el("ellipse", {
+                    cx: 0, cy: r * 0.10, rx: r * 1.16, ry: r * 1.12,
+                    fill: "url(#headShadow)"
+                }));
+
+                const bloomG = el("g");
+                headWrap.appendChild(bloomG);
+
+                bloomG.appendChild(el("ellipse", {
+                    cx: 0, cy: r * 0.02, rx: r * 0.19, ry: r * 0.14,
+                    fill: "#2f6b3f", opacity: "0.95"
+                }));
+
+                for (let i = 0; i < 3; i++) {
+                    const a = i * 120 + 30;
+                    bloomG.appendChild(el("path", {
+                        d: `M 0,0 C ${(-r * 0.13).toFixed(2)},${(-r * 0.20).toFixed(2)} ${(-r * 0.10).toFixed(2)},${(-r * 0.46).toFixed(2)} 0,${(-r * 0.52).toFixed(2)} ` +
+                            `C ${(r * 0.10).toFixed(2)},${(-r * 0.46).toFixed(2)} ${(r * 0.13).toFixed(2)},${(-r * 0.20).toFixed(2)} 0,0`,
+                        fill: "url(#leafGrad)", opacity: "0.9",
+                        transform: `rotate(${a})`
+                    }));
+                }
+
+                [0, 120, 240].forEach((a) => {
+                    const jitter = (rnd() - 0.5) * 10;
+                    const angle = a + jitter + 6;
+                    const p = buildPetal(r * 0.93, angle, pal, palIdx, {
+                        seed: seed + Math.floor(rnd() * 1000),
+                        aspect: 0.195,
+                        curl: (rnd() - 0.5) * r * 0.16,
+                        freckles: false
+                    });
+                    bloomG.appendChild(p);
+                });
+
+                bloomG.appendChild(el("circle", {
+                    cx: 0, cy: 0, r: r * 0.60,
+                    fill: `url(#throat${palIdx})`
+                }));
+
+                [60, 180, 300].forEach((a) => {
+                    const jitter = (rnd() - 0.5) * 10;
+                    const angle = a + jitter - 3;
+                    const p = buildPetal(r * 0.99, angle, pal, palIdx, {
+                        seed: seed + Math.floor(rnd() * 1000) + 500,
+                        aspect: 0.205,
+                        curl: (rnd() - 0.5) * r * 0.18,
+                        freckles: true
+                    });
+                    bloomG.appendChild(p);
+                });
+
+                bloomG.appendChild(el("circle", {
+                    cx: 0, cy: 0, r: r * 0.155,
+                    fill: `url(#throat${palIdx})`, opacity: "0.96"
+                }));
+
+                bloomG.appendChild(buildStamens(r, palIdx, rnd));
+
+                const posG = el("g", { transform: `translate(${x} ${y})` });
+                posG.appendChild(headWrap);
+
+                return { root: posG, headWrap, bloomG };
+            }
+
+            /* ==========================================================
+               8. BUD
+               ========================================================== */
+            function buildBud(x, y, r, rot, seed) {
+                const rnd = mulberry32(seed);
+                const g = el("g", { transform: `translate(${x} ${y}) rotate(${rot})` });
+                const L = r * 2.25, Wd = r * 0.58;
+
+                const d = `M 0,0 ` +
+                    `C ${(-Wd).toFixed(2)},${(-L * 0.24).toFixed(2)} ${(-Wd * 0.96).toFixed(2)},${(-L * 0.72).toFixed(2)} ${(-Wd * 0.22).toFixed(2)},${(-L * 0.95).toFixed(2)} ` +
+                    `C ${(-Wd * 0.09).toFixed(2)},${(-L * 1.00).toFixed(2)} ${(Wd * 0.09).toFixed(2)},${(-L * 1.00).toFixed(2)} ${(Wd * 0.22).toFixed(2)},${(-L * 0.95).toFixed(2)} ` +
+                    `C ${(Wd * 0.96).toFixed(2)},${(-L * 0.72).toFixed(2)} ${(Wd).toFixed(2)},${(-L * 0.24).toFixed(2)} 0,0`;
+
+                g.appendChild(el("path", {
+                    d, fill: "url(#leafGrad)",
+                    stroke: "rgba(18,48,28,0.35)", "stroke-width": "0.7"
+                }));
+
+                g.appendChild(el("path", {
+                    d: `M 0,0 C ${(-Wd * 0.34).toFixed(2)},${(-L * 0.40).toFixed(2)} ${(-Wd * 0.24).toFixed(2)},${(-L * 0.76).toFixed(2)} 0,${(-L * 0.96).toFixed(2)} ` +
+                        `C ${(Wd * 0.24).toFixed(2)},${(-L * 0.76).toFixed(2)} ${(Wd * 0.34).toFixed(2)},${(-L * 0.40).toFixed(2)} 0,0`,
+                    fill: "#fdf6ef", opacity: "0.92"
+                }));
+
+                g.appendChild(el("path", {
+                    d: `M ${(-Wd * 0.12).toFixed(2)},${(-L * 0.10).toFixed(2)} C ${(-Wd * 0.14).toFixed(2)},${(-L * 0.46).toFixed(2)} ${(-Wd * 0.08).toFixed(2)},${(-L * 0.76).toFixed(2)} 0,${(-L * 0.93).toFixed(2)}`,
+                    fill: "none", stroke: "rgba(255,255,255,0.55)", "stroke-width": "1.6"
+                }));
+
+                g.appendChild(el("ellipse", {
+                    cx: 0, cy: -L * 0.945, rx: Wd * 0.17, ry: L * 0.030,
+                    fill: "#fff0f4", opacity: "0.92"
+                }));
+
+                g.appendChild(el("ellipse", {
+                    cx: 0, cy: -L * 0.90, rx: Wd * 0.13, ry: L * 0.045,
+                    fill: "#f6b8cd", opacity: "0.55"
+                }));
+
+                return g;
+            }
+
+            /* ==========================================================
+               9. LAYERS
+               ========================================================== */
+            const bgLayer = el("g");
+            const swayLayer = el("g");
+            const wrapLayer = el("g");
+            const fxLayer = el("g");
+
+            svg.appendChild(bgLayer);
+            svg.appendChild(swayLayer);
+            svg.appendChild(wrapLayer);
+            svg.appendChild(fxLayer);
+
+            bgLayer.appendChild(el("ellipse", { cx: 450, cy: 400, rx: 380, ry: 400, fill: "url(#halo)" }));
+            bgLayer.appendChild(el("ellipse", { cx: 450, cy: 928, rx: 250, ry: 34, fill: "url(#groundGrad)" }));
+
+            const flash = el("circle", { cx: 450, cy: 340, r: 400, fill: "url(#flashGrad)", opacity: "0" });
+            flash.style.mixBlendMode = "screen";
+            bgLayer.appendChild(flash);
+
+            /* ==========================================================
+               10. FLOWER + BUD DATA
+               ========================================================== */
+            const FLOWERS = [
+                { x: 450, y: 168, r: 80, pal: 0, rot: 0 },
+                { x: 318, y: 208, r: 72, pal: 2, rot: -12 },
+                { x: 582, y: 204, r: 74, pal: 1, rot: 12 },
+                { x: 238, y: 292, r: 64, pal: 1, rot: -24 },
+                { x: 368, y: 282, r: 76, pal: 3, rot: 7 },
+                { x: 532, y: 278, r: 78, pal: 2, rot: -7 },
+                { x: 662, y: 288, r: 66, pal: 0, rot: 22 },
+                { x: 300, y: 382, r: 70, pal: 2, rot: -16 },
+                { x: 450, y: 356, r: 80, pal: 1, rot: 1 },
+                { x: 600, y: 378, r: 72, pal: 0, rot: 15 },
+                { x: 372, y: 462, r: 62, pal: 0, rot: -8 },
+                { x: 528, y: 458, r: 64, pal: 3, rot: 8 },
+                { x: 450, y: 500, r: 58, pal: 2, rot: 0 },
+                { x: 176, y: 402, r: 52, pal: 3, rot: -32 },
+                { x: 724, y: 398, r: 54, pal: 1, rot: 30 }
+            ];
+
+            const BUDS = [
+                { x: 150, y: 300, r: 34, rot: -36 },
+                { x: 752, y: 296, r: 34, rot: 38 },
+                { x: 450, y: 96, r: 32, rot: 0 },
+                { x: 250, y: 148, r: 28, rot: -20 },
+                { x: 650, y: 144, r: 28, rot: 22 }
+            ];
+
+            const flowers = [];
+
+            /* ==========================================================
+               11. BUILD BOUQUET
+               ========================================================== */
+            FLOWERS.forEach((spec, idx) => {
+                const { x, y, r, pal, rot } = spec;
+                const seed = Math.floor(x * 7.13 + y * 13.7 + r * 3.1 + idx * 977);
+
+                const outer = el("g");
+
+                const c1 = { x: B.x + (x - B.x) * 0.10, y: B.y - 190 };
+                const c2 = { x: x + (B.x - x) * 0.06, y: y + 210 };
+
+                const stemD = `M ${B.x} ${B.y} C ${c1.x.toFixed(1)} ${c1.y.toFixed(1)} ${c2.x.toFixed(1)} ${c2.y.toFixed(1)} ${x} ${y + 10}`;
+
+                outer.appendChild(el("path", {
+                    d: stemD, fill: "none", stroke: "url(#stemGrad)",
+                    "stroke-width": (3.2 + r * 0.045).toFixed(2), "stroke-linecap": "round"
+                }));
+                outer.appendChild(el("path", {
+                    d: stemD, fill: "none", stroke: "rgba(225,255,205,0.18)",
+                    "stroke-width": "1.15", "stroke-linecap": "round"
+                }));
+
+                const p0 = { x: B.x, y: B.y };
+                const p3 = { x, y: y + 10 };
+                const lr = mulberry32(seed + 33);
+                for (let i = 0; i < 3; i++) {
+                    const t = 0.22 + i * 0.185 + lr() * 0.05;
+                    const pt = bezP(p0, c1, c2, p3, t);
+                    const tg = bezT(p0, c1, c2, p3, t);
+                    const stemAng = (Math.atan2(tg.y, tg.x) * 180) / Math.PI;
+                    const side = i % 2 === 0 ? 1 : -1;
+                    const L = 92 + lr() * 46;
+                    addLeaf(outer, pt.x, pt.y, stemAng + side * (56 + lr() * 24) - 90, L);
+                }
+
+                const head = buildLilyHead(x, y, r, rot, pal, seed);
+                outer.appendChild(head.root);
+
+                swayLayer.appendChild(outer);
+
+                const pr = mulberry32(seed + 555);
+
+                flowers.push({
+                    outer, head, x, y, r, rot,
+                    angle: 0, vel: 0,
+                    headAngle: 0, headVel: 0,
+                    phase: pr() * Math.PI * 2,
+                    freq: 0.52 + pr() * 0.55,
+                    k: 12.5 + pr() * 5,
+                    c: 2.6 + pr() * 0.9,
+                    bloomStart: 0.10 + idx * 0.085 + pr() * 0.22,
+                    isBud: false
+                });
+            });
+
+            BUDS.forEach((spec, idx) => {
+                const { x, y, r, rot } = spec;
+                const seed = 9000 + idx * 131;
+
+                const outer = el("g");
+
+                const c1 = { x: B.x + (x - B.x) * 0.12, y: B.y - 170 };
+                const c2 = { x: x + (B.x - x) * 0.08, y: y + 200 };
+
+                const stemD = `M ${B.x} ${B.y} C ${c1.x.toFixed(1)} ${c1.y.toFixed(1)} ${c2.x.toFixed(1)} ${c2.y.toFixed(1)} ${x} ${y + 8}`;
+
+                outer.appendChild(el("path", {
+                    d: stemD, fill: "none", stroke: "url(#stemGrad)",
+                    "stroke-width": (2.9 + r * 0.05).toFixed(2), "stroke-linecap": "round"
+                }));
+
+                const p0 = { x: B.x, y: B.y };
+                const p3 = { x, y: y + 8 };
+                const lr = mulberry32(seed + 21);
+                [0.34, 0.54].forEach((t, i) => {
+                    const pt = bezP(p0, c1, c2, p3, t);
+                    const tg = bezT(p0, c1, c2, p3, t);
+                    const stemAng = (Math.atan2(tg.y, tg.x) * 180) / Math.PI;
+                    const side = i % 2 === 0 ? -1 : 1;
+                    addLeaf(outer, pt.x, pt.y, stemAng + side * 58 - 90, 70 + lr() * 18);
+                });
+
+                const bg = el("g", { transform: `translate(${x} ${y})` });
+                bg.appendChild(buildBud(0, 0, r, rot, seed));
+                outer.appendChild(bg);
+
+                swayLayer.appendChild(outer);
+
+                const pr = mulberry32(seed + 77);
+
+                flowers.push({
+                    outer, head: null, x, y, r, rot,
+                    angle: 0, vel: 0,
+                    headAngle: 0, headVel: 0,
+                    phase: pr() * Math.PI * 2,
+                    freq: 0.48 + pr() * 0.6,
+                    k: 12 + pr() * 5,
+                    c: 2.8 + pr() * 0.8,
+                    bloomStart: 0.35 + idx * 0.11,
+                    isBud: true
+                });
+            });
+
+            /* ==========================================================
+               12. WRAPPING PAPER + RIBBON
+               ========================================================== */
+            (function buildWrap() {
+                const g = wrapLayer;
+
+                g.appendChild(el("path", {
+                    d: `M 232 486 C 282 520 362 548 450 552 C 538 548 618 520 668 486 ` +
+                        `C 640 544 538 584 450 588 C 362 584 260 544 232 486 Z`,
+                    fill: "rgba(58,10,28,0.58)", opacity: "0.85"
+                }));
+
+                const wrapD = `M 232 486 ` +
+                    `C 282 520 362 548 450 552 ` +
+                    `C 538 548 618 520 668 486 ` +
+                    `C 636 642 594 804 532 904 ` +
+                    `C 514 932 386 932 368 904 ` +
+                    `C 306 804 264 642 232 486 Z`;
+
+                g.appendChild(el("path", {
+                    d: wrapD, fill: "url(#paperGrad)",
+                    stroke: "rgba(120,40,70,0.32)", "stroke-width": "1.3"
+                }));
+                g.appendChild(el("path", { d: wrapD, fill: "url(#paperSheen)", opacity: "0.55" }));
+
+                [
+                    "M 288 520 C 326 668 356 800 392 900",
+                    "M 612 520 C 574 668 544 800 508 900",
+                    "M 450 554 C 448 690 450 820 450 918",
+                    "M 356 538 C 386 680 408 802 438 914",
+                    "M 544 538 C 514 680 492 802 462 914"
+                ].forEach((d) => g.appendChild(el("path", {
+                    d, fill: "none", stroke: "rgba(132,50,82,0.20)",
+                    "stroke-width": "2.1", "stroke-linecap": "round"
+                })));
+
+                g.appendChild(el("path", {
+                    d: "M 268 534 C 300 670 330 796 378 892",
+                    fill: "none", stroke: "rgba(255,255,255,0.34)",
+                    "stroke-width": "5", "stroke-linecap": "round"
+                }));
+                g.appendChild(el("path", {
+                    d: "M 632 534 C 604 678 570 800 522 894",
+                    fill: "none", stroke: "rgba(90,25,50,0.20)",
+                    "stroke-width": "7", "stroke-linecap": "round"
+                }));
+
+                const tr = mulberry32(4242);
+                for (let i = 0; i < 34; i++) {
+                    const px = 240 + tr() * 420;
+                    const py = 520 + tr() * 380;
+                    g.appendChild(el("circle", {
+                        cx: px.toFixed(1), cy: py.toFixed(1),
+                        r: (0.6 + tr() * 1.2).toFixed(2),
+                        fill: "#ffffff", opacity: (0.03 + tr() * 0.06).toFixed(3)
+                    }));
+                }
+
+                const rib = el("g");
+
+                rib.appendChild(el("path", {
+                    d: "M 436 646 C 410 726 368 796 312 842 C 340 780 372 718 400 646 Z",
+                    fill: "url(#ribbonGrad)"
+                }));
+                rib.appendChild(el("path", {
+                    d: "M 464 646 C 490 726 532 796 588 842 C 560 780 528 718 500 646 Z",
+                    fill: "url(#ribbonGrad)"
+                }));
+                rib.appendChild(el("path", {
+                    d: "M 436 646 C 414 720 380 784 332 828",
+                    fill: "none", stroke: "rgba(255,255,255,0.30)", "stroke-width": "2"
+                }));
+                rib.appendChild(el("path", {
+                    d: "M 464 646 C 486 720 520 784 568 828",
+                    fill: "none", stroke: "rgba(255,255,255,0.24)", "stroke-width": "2"
+                }));
+
+                rib.appendChild(el("path", {
+                    d: "M 450 640 C 372 570 284 606 312 670 C 336 720 410 686 450 654 Z",
+                    fill: "url(#ribbonGrad)"
+                }));
+                rib.appendChild(el("path", {
+                    d: "M 450 640 C 528 570 616 606 588 670 C 564 720 490 686 450 654 Z",
+                    fill: "url(#ribbonGrad)"
+                }));
+
+                rib.appendChild(el("path", {
+                    d: "M 430 648 C 380 600 326 616 340 660 C 352 696 402 670 430 656 Z",
+                    fill: "rgba(92,18,44,0.24)"
+                }));
+                rib.appendChild(el("path", {
+                    d: "M 470 648 C 520 600 574 616 560 660 C 548 696 498 670 470 656 Z",
+                    fill: "rgba(92,18,44,0.24)"
+                }));
+
+                rib.appendChild(el("path", {
+                    d: "M 450 640 C 392 586 330 606 330 644",
+                    fill: "none", stroke: "url(#ribbonShine)", "stroke-width": "4", "stroke-linecap": "round"
+                }));
+                rib.appendChild(el("path", {
+                    d: "M 450 640 C 508 586 570 606 570 644",
+                    fill: "none", stroke: "url(#ribbonShine)", "stroke-width": "4", "stroke-linecap": "round"
+                }));
+
+                rib.appendChild(el("ellipse", {
+                    cx: 450, cy: 648, rx: 28, ry: 22, fill: "url(#ribbonGrad)"
+                }));
+                rib.appendChild(el("ellipse", {
+                    cx: 443, cy: 641, rx: 9, ry: 6, fill: "rgba(255,255,255,0.38)"
+                }));
+
+                rib.appendChild(el("path", {
+                    d: "M 450 672 C 442 662 432 668 434 678 C 436 686 446 692 450 696 C 454 692 464 686 466 678 C 468 668 458 662 450 672 Z",
+                    fill: "#ffd0de", opacity: "0.9"
+                }));
+
+                g.appendChild(rib);
+
+                [[322, 690, 1.0], [566, 756, 1.15], [430, 826, 0.9], [498, 622, 0.8], [268, 560, 0.7]]
+                    .forEach(([x, y, s], i) => {
+                        const wrap = el("g", { transform: `translate(${x} ${y})` });
+                        const path = el("path", {
+                            d: "M 0,-7 C 1.4,-1.4 1.4,-1.4 7,0 C 1.4,1.4 1.4,1.4 0,7 C -1.4,1.4 -1.4,1.4 -7,0 C -1.4,-1.4 -1.4,-1.4 0,-7 Z",
+                            fill: "#ffffff",
+                            class: "glint"
+                        });
+                        path.style.animationDelay = (i * 1.35) + "s";
+                        path.style.transform = `scale(${s})`;
+                        wrap.appendChild(path);
+                        g.appendChild(wrap);
+                    });
+            })();
+
+            /* ==========================================================
+               13. SVG SPARKLE STARS
+               ========================================================== */
+            (function buildStars() {
+                const positions = [
+                    [452, 152, 1.5], [296, 226, 1.0], [624, 220, 1.1], [208, 330, 0.9],
+                    [704, 322, 1.0], [428, 296, 0.8], [546, 292, 0.85], [452, 418, 1.0],
+                    [258, 452, 0.8], [664, 446, 0.85], [352, 470, 0.7], [556, 472, 0.75],
+                    [452, 88, 0.75], [142, 398, 0.65], [768, 390, 0.65],
+                    [196, 216, 0.6], [716, 214, 0.6], [450, 560, 0.55]
+                ];
+                positions.forEach(([x, y, s], i) => {
+                    const wrap = el("g", { transform: `translate(${x} ${y})` });
+                    const star = el("path", {
+                        d: "M 0,-9 C 1.8,-1.8 1.8,-1.8 9,0 C 1.8,1.8 1.8,1.8 0,9 C -1.8,1.8 -1.8,1.8 -9,0 C -1.8,-1.8 -1.8,-1.8 0,-9 Z",
+                        fill: "url(#starGrad)",
+                        class: "twinkle"
+                    });
+                    star.style.animationDelay = (i * 0.41) + "s";
+                    star.style.transform = `scale(${s})`;
+                    wrap.appendChild(star);
+                    fxLayer.appendChild(wrap);
+                });
+            })();
+
+            /* ==========================================================
+               14. CANVAS PARTICLES
+               ========================================================== */
+            const canvas = document.getElementById("fx");
+            const ctx = canvas.getContext("2d");
+            let CW = 0, CH = 0, DPR = 1;
+
+            function resizeCanvas() {
+                DPR = Math.min(window.devicePixelRatio || 1, 2);
+                CW = window.innerWidth;
+                CH = window.innerHeight;
+                canvas.width = CW * DPR;
+                canvas.height = CH * DPR;
+                canvas.style.width = CW + "px";
+                canvas.style.height = CH + "px";
+                ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+            }
+            resizeCanvas();
+            window.addEventListener("resize", resizeCanvas);
+            window.addEventListener("orientationchange", () => setTimeout(resizeCanvas, 120));
+
+            function makeGlowSprite(size, inner, mid, outer) {
+                const c = document.createElement("canvas");
+                c.width = c.height = size;
+                const g = c.getContext("2d");
+                const grd = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+                grd.addColorStop(0, inner);
+                grd.addColorStop(0.35, mid);
+                grd.addColorStop(1, outer);
+                g.fillStyle = grd;
+                g.fillRect(0, 0, size, size);
+                return c;
+            }
+            const glowSprite = makeGlowSprite(128, "rgba(255,255,255,1)", "rgba(255,220,240,0.28)", "rgba(255,180,215,0)");
+            const bokehSprite = makeGlowSprite(128, "rgba(255,205,230,0.30)", "rgba(255,170,210,0.10)", "rgba(255,150,200,0)");
+
+            function makePetalSprite(base, mid, tip) {
+                const S = 72;
+                const c = document.createElement("canvas");
+                c.width = c.height = S;
+                const g = c.getContext("2d");
+                g.translate(S / 2, S - 4);
+                g.beginPath();
+                g.moveTo(0, 0);
+                g.bezierCurveTo(-16, -12, -21, -36, -7, -58);
+                g.bezierCurveTo(-3, -65, 3, -65, 7, -58);
+                g.bezierCurveTo(21, -36, 16, -12, 0, 0);
+                g.closePath();
+                const grd = g.createLinearGradient(0, 0, 0, -62);
+                grd.addColorStop(0, base);
+                grd.addColorStop(0.55, mid);
+                grd.addColorStop(1, tip);
+                g.fillStyle = grd;
+                g.fill();
+                g.globalAlpha = 0.4;
+                g.fillStyle = "#ffffff";
+                g.beginPath();
+                g.ellipse(-4, -38, 4.5, 13, -0.35, 0, Math.PI * 2);
+                g.fill();
+                return c;
+            }
+            const petalSprites = [
+                makePetalSprite("#f3c9d6", "#fff6fa", "#ffd9e6"),
+                makePetalSprite("#f0a8c4", "#fff0f5", "#ffc0d6"),
+                makePetalSprite("#e87ba6", "#ffd6e4", "#f78cb2"),
+                makePetalSprite("#f5d9bf", "#fffaf2", "#f8e0c8")
+            ];
+
+            const MAX_PETALS = isSmall ? 34 : 60;
+            const MAX_SPARKS = isSmall ? 90 : 170;
+
+            const petals = [], sparks = [], hearts = [], bokeh = [];
+
+            for (let i = 0; i < (isSmall ? 10 : 18); i++) {
+                bokeh.push({
+                    x: Math.random() * CW,
+                    y: Math.random() * CH,
+                    r: rand(20, 70),
+                    vy: rand(-0.10, -0.02),
+                    vx: rand(-0.06, 0.06),
+                    a: rand(0.05, 0.18),
+                    ph: Math.random() * 6.28
+                });
+            }
+
+            function spawnPetal(x, y, burst) {
+                if (petals.length >= MAX_PETALS) return;
+                petals.push({
+                    x, y,
+                    vx: burst ? rand(-4.4, 4.4) : rand(-0.32, 0.32),
+                    vy: burst ? rand(-5.6, -1.2) : rand(0.34, 1.0),
+                    g: burst ? 0.075 : 0.012,
+                    rot: Math.random() * 6.28,
+                    vr: rand(-0.055, 0.055),
+                    s: burst ? rand(0.24, 0.46) : rand(0.22, 0.50),
+                    spr: petalSprites[(Math.random() * petalSprites.length) | 0],
+                    life: 1,
+                    decay: burst ? 0.0065 : 0.0022,
+                    sway: Math.random() * 6.28,
+                    swaySpd: rand(0.008, 0.030)
+                });
+            }
+
+            function spawnSpark(x, y, burst) {
+                if (sparks.length >= MAX_SPARKS) return;
+                sparks.push({
+                    x, y,
+                    vx: burst ? rand(-6.0, 6.0) : rand(-0.20, 0.20),
+                    vy: burst ? rand(-6.0, 6.0) : rand(-0.36, -0.05),
+                    s: burst ? rand(0.30, 1.15) : rand(0.22, 0.8),
+                    rot: Math.random() * 6.28,
+                    vr: rand(-0.07, 0.07),
+                    life: 1,
+                    decay: burst ? rand(0.008, 0.020) : rand(0.004, 0.011),
+                    ph: Math.random() * 6.28
+                });
+            }
+
+            function spawnHeart(x, y, burst) {
+                if (hearts.length > 26) return;
+                hearts.push({
+                    x, y,
+                    vx: burst ? rand(-2.4, 2.4) : rand(-0.3, 0.3),
+                    vy: burst ? rand(-3.4, -0.6) : rand(-0.9, -0.4),
+                    s: burst ? rand(6, 13) : rand(5, 9),
+                    rot: rand(-0.4, 0.4),
+                    vr: rand(-0.02, 0.02),
+                    life: 1,
+                    decay: burst ? 0.006 : 0.0035,
+                    ph: Math.random() * 6.28
+                });
+            }
+
+            function burstAt(px, py) {
+                const nP = isSmall ? 24 : 42;
+                const nS = isSmall ? 36 : 66;
+                for (let i = 0; i < nP; i++) spawnPetal(px + rand(-36, 36), py + rand(-36, 36), true);
+                for (let i = 0; i < nS; i++) spawnSpark(px + rand(-26, 26), py + rand(-26, 26), true);
+                for (let i = 0; i < 7; i++) spawnHeart(px + rand(-22, 22), py + rand(-22, 22), true);
+            }
+
+            function drawHeart(g, s, alpha) {
+                g.globalAlpha = alpha;
+                g.beginPath();
+                g.moveTo(0, s * 0.32);
+                g.bezierCurveTo(-s * 1.10, -s * 0.42, -s * 0.48, -s * 1.16, 0, -s * 0.50);
+                g.bezierCurveTo(s * 0.48, -s * 1.16, s * 1.10, -s * 0.42, 0, s * 0.32);
+                g.closePath();
+                g.fill();
+            }
+
+            let petalAcc = 0, sparkAcc = 0;
+
+            function drawFX(dt, time) {
+                ctx.clearRect(0, 0, CW, CH);
+
+                ctx.globalCompositeOperation = "lighter";
+                for (const b of bokeh) {
+                    b.x += b.vx + Math.sin(time * 0.35 + b.ph) * 0.15;
+                    b.y += b.vy;
+                    if (b.y < -b.r) { b.y = CH + b.r; b.x = Math.random() * CW; }
+                    if (b.x < -b.r) b.x = CW + b.r;
+                    if (b.x > CW + b.r) b.x = -b.r;
+                    const pulse = 0.7 + 0.3 * Math.sin(time * 0.6 + b.ph);
+                    ctx.globalAlpha = b.a * pulse;
+                    ctx.drawImage(bokehSprite, b.x - b.r, b.y - b.r, b.r * 2, b.r * 2);
+                }
+
+                petalAcc += dt;
+                sparkAcc += dt;
+                if (petalAcc > 0.55) { petalAcc = 0; spawnPetal(rand(0, CW), -24, false); }
+                if (sparkAcc > 0.085) { sparkAcc = 0; spawnSpark(rand(0, CW), rand(0, Math.min(CH, 1100)), false); }
+
+                ctx.globalCompositeOperation = "source-over";
+                for (let i = petals.length - 1; i >= 0; i--) {
+                    const p = petals[i];
+                    p.vy += p.g;
+                    p.vx *= 0.994;
+                    p.x += p.vx + Math.sin(time * p.swaySpd * 60 + p.sway) * 0.65;
+                    p.y += p.vy;
+                    p.rot += p.vr;
+                    p.life -= p.decay;
+                    if (p.y > CH + 50 || p.life <= 0) { petals.splice(i, 1); continue; }
+
+                    const w = 72 * p.s, h = 72 * p.s;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot);
+                    ctx.globalAlpha = p.life * 0.9;
+                    ctx.drawImage(p.spr, -w / 2, -h, w, h);
+                    ctx.restore();
+                }
+
+                ctx.globalCompositeOperation = "lighter";
+                for (let i = sparks.length - 1; i >= 0; i--) {
+                    const s = sparks[i];
+                    s.x += s.vx;
+                    s.y += s.vy;
+                    s.vx *= 0.984;
+                    s.vy *= 0.984;
+                    s.rot += s.vr;
+                    s.life -= s.decay;
+                    if (s.life <= 0) { sparks.splice(i, 1); continue; }
+
+                    const tw = 0.45 + 0.55 * Math.sin(time * 5.2 + s.ph);
+                    const alpha = s.life * tw;
+                    if (alpha <= 0.01) continue;
+
+                    const R = s.s * 16;
+                    ctx.globalAlpha = alpha * 0.6;
+                    ctx.drawImage(glowSprite, s.x - R, s.y - R, R * 2, R * 2);
+
+                    ctx.save();
+                    ctx.translate(s.x, s.y);
+                    ctx.rotate(s.rot);
+                    ctx.globalAlpha = alpha;
+                    ctx.scale(s.s * 3.2, s.s * 3.2);
+                    ctx.fillStyle = "#ffffff";
+                    ctx.beginPath();
+                    for (let k = 0; k < 8; k++) {
+                        const ang = (k * Math.PI) / 4;
+                        const rad = k % 2 === 0 ? 1 : 0.14;
+                        const px = Math.cos(ang) * rad;
+                        const py = Math.sin(ang) * rad;
+                        if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                    }
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                ctx.globalCompositeOperation = "source-over";
+                for (let i = hearts.length - 1; i >= 0; i--) {
+                    const h = hearts[i];
+                    h.x += h.vx + Math.sin(time * 1.1 + h.ph) * 0.4;
+                    h.y += h.vy;
+                    h.vy *= 0.995;
+                    h.rot += h.vr;
+                    h.life -= h.decay;
+                    if (h.life <= 0) { hearts.splice(i, 1); continue; }
+
+                    ctx.save();
+                    ctx.translate(h.x, h.y);
+                    ctx.rotate(h.rot);
+                    ctx.fillStyle = "#ffc2d8";
+                    drawHeart(ctx, h.s, h.life * 0.75);
+                    ctx.fillStyle = "#ffffff";
+                    drawHeart(ctx, h.s * 0.42, h.life * 0.35);
+                    ctx.restore();
+                }
+
+                ctx.globalAlpha = 1;
+            }
+
+            /* ==========================================================
+               15. POINTER
+               ========================================================== */
+            const pointer = {
+                x: window.innerWidth / 2, y: window.innerHeight / 2,
+                px: window.innerWidth / 2, py: window.innerHeight / 2,
+                vx: 0, vy: 0
+            };
+            let rect = null, pointerInside = false;
+
+            function measureRect() { rect = svg.getBoundingClientRect(); }
+
+            window.addEventListener("pointermove", (e) => {
+                pointer.px = pointer.x;
+                pointer.py = pointer.y;
+                pointer.x = e.clientX;
+                pointer.y = e.clientY;
+                pointerInside = true;
+            }, { passive: true });
+            window.addEventListener("pointerleave", () => { pointerInside = false; });
+            window.addEventListener("scroll", measureRect, { passive: true });
+            window.addEventListener("resize", measureRect);
+            window.addEventListener("orientationchange", () => setTimeout(measureRect, 120));
+
+            function toSvg(clientX, clientY) {
+                if (!rect || rect.width === 0) return { x: 450, y: 340 };
+                return {
+                    x: ((clientX - rect.left) / rect.width) * W,
+                    y: ((clientY - rect.top) / rect.height) * H
+                };
+            }
+
+            /* ==========================================================
+               16. CLICK SHINE
+               ========================================================== */
+            let glow = 0, pulse = 0;
+            const wave = { t0: -10, dur: 1.15, maxDist: 700, ox: 450, oy: 340, active: false };
+            const shockRings = [];
+
+            function triggerShine(clientX, clientY) {
+                const sp = toSvg(clientX, clientY);
+
+                glow = 1;
+                pulse = 1;
+
+                wave.t0 = performance.now() / 1000;
+                wave.ox = sp.x;
+                wave.oy = sp.y;
+                wave.active = true;
+
+                for (const f of flowers) {
+                    const dx = f.x - sp.x;
+                    const dir = dx >= 0 ? 1 : -1;
+                    const falloff = clamp(1 - Math.abs(dx) / 520, 0, 1);
+                    f.vel += dir * 0.075 * (0.4 + falloff);
+                    f.headVel += dir * 0.10 * (0.4 + falloff);
+                }
+
+                document.querySelectorAll(".sheen").forEach((sheen) => {
+                    if (sheen.animate) {
+                        sheen.animate(
+                            [{ opacity: 0.6 }, { opacity: 1, offset: 0.25 }, { opacity: 0.6 }],
+                            { duration: 1200, easing: "cubic-bezier(.2,.7,.2,1)" }
+                        );
+                    }
+                });
+
+                const ring = el("circle", {
+                    cx: sp.x, cy: sp.y, r: 4,
+                    fill: "none",
+                    stroke: "rgba(255,220,240,0.85)",
+                    "stroke-width": "5"
+                });
+                fxLayer.appendChild(ring);
+                shockRings.push({ node: ring, t: 0, dur: 1.2, maxR: 340 });
+
+                burstAt(clientX, clientY);
+            }
+
+            stage.addEventListener("pointerdown", (e) => {
+                e.preventDefault();
+                triggerShine(e.clientX, e.clientY);
+            });
+
+            stage.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    const r = stage.getBoundingClientRect();
+                    triggerShine(r.left + r.width / 2, r.top + r.height * 0.3);
+                }
+            });
+
+            /* ==========================================================
+               17. MAIN LOOP
+               ========================================================== */
+            let last = performance.now();
+            let started = 0;
+            let introBurstDone = false;
+
+            let lastGust = 0, gustStart = -10, gustStrength = 0;
+            let nextGustDelay = 4 + Math.random() * 4;
+
+            function tick(now) {
+                let dt = (now - last) / 1000;
+                last = now;
+                if (!isFinite(dt) || dt <= 0) dt = 1 / 60;
+                dt = Math.min(dt, 1 / 30);
+
+                const t = now / 1000;
+                if (!started) started = t;
+
+                glow *= Math.exp(-5.2 * dt);
+                pulse *= Math.exp(-3.4 * dt);
+
+                pointer.vx = pointer.vx * 0.82 + (pointer.x - pointer.px) * 0.18;
+                pointer.vy = pointer.vy * 0.82 + (pointer.y - pointer.py) * 0.18;
+                const speed = Math.min(38, Math.hypot(pointer.vx, pointer.vy));
+
+                const pSvg = toSvg(pointer.x, pointer.y);
+                const pnx = pSvg.x / W;
+                const pny = pSvg.y / H;
+
+                const parX = (pnx - 0.5) * -12;
+                const parY = (pny - 0.5) * -8;
+                stage.style.transform = `translate3d(${parX.toFixed(2)}px, ${parY.toFixed(2)}px, 0)`;
+
+                if (t - lastGust > nextGustDelay && !reduceMotion) {
+                    lastGust = t;
+                    gustStart = t;
+                    gustStrength = 0.8 + Math.random() * 0.6;
+                    nextGustDelay = 5 + Math.random() * 5;
+                }
+                const gustAge = t - gustStart;
+                const gustEnv = gustAge >= 0 && gustAge < 2.2
+                    ? Math.sin((gustAge / 2.2) * Math.PI) * gustStrength
+                    : 0;
+
+                let waveProgress = -1;
+                if (wave.active) {
+                    waveProgress = (t - wave.t0) / wave.dur;
+                    if (waveProgress >= 1) { wave.active = false; waveProgress = -1; }
+                }
+                const waveFront = waveProgress >= 0 ? waveProgress * wave.maxDist : -1;
+
+                for (const f of flowers) {
+                    const windTarget =
+                        Math.sin(t * f.freq + f.phase) * 0.0145 +
+                        Math.sin(t * f.freq * 2.6 + f.phase * 1.9) * 0.0042 +
+                        gustEnv * Math.sin(t * 2.2 + f.phase) * 0.018;
+
+                    if (pointerInside && speed > 1.4) {
+                        const dx = f.x / W - pnx;
+                        const dy = f.y / H - pny;
+                        const d2 = dx * dx + dy * dy;
+                        if (d2 < 0.050) {
+                            const falloff = 1 - Math.sqrt(d2) / 0.224;
+                            f.vel += pointer.vx * 0.0000105 * falloff * falloff;
+                        }
+                    }
+
+                    f.vel += (-f.k * (f.angle - windTarget) - f.c * f.vel) * dt;
+                    f.angle += f.vel * dt;
+
+                    const headTarget = -f.angle * 0.60 - f.vel * 0.15;
+                    f.headVel += (-26 * (f.headAngle - headTarget) - 4.6 * f.headVel) * dt;
+                    f.headAngle += f.headVel * dt;
+
+                    f.outer.setAttribute(
+                        "transform",
+                        `rotate(${(f.angle * 180 / Math.PI).toFixed(3)} ${B.x} ${B.y})`
+                    );
+
+                    if (f.head) {
+                        f.head.headWrap.setAttribute(
+                            "transform",
+                            `rotate(${(f.headAngle * 180 / Math.PI).toFixed(3)} 0 0)`
+                        );
+
+                        const bt = clamp((t - started - f.bloomStart) / 1.85, 0, 1);
+                        const be = easeOutBack(bt);
+                        const baseScale = 0.04 + 0.96 * be;
+                        const breathe = 1 + Math.sin(t * 0.82 + f.phase) * 0.0075;
+                        const pulseScale = 1 + pulse * 0.055 * Math.sin(t * 9 + f.phase);
+                        const sc = baseScale * breathe * pulseScale;
+                        const rotExtra = f.rot * (1 - be) * 1.4;
+
+                        f.head.bloomG.setAttribute(
+                            "transform",
+                            `rotate(${rotExtra.toFixed(2)}) scale(${sc.toFixed(4)})`
+                        );
+                    }
+                }
+
+                flash.setAttribute("opacity", Math.max(glow * 0.7, 0).toFixed(3));
+                flash.setAttribute("r", (380 + glow * 60).toFixed(1));
+
+                for (let i = shockRings.length - 1; i >= 0; i--) {
+                    const s = shockRings[i];
+                    s.t += dt;
+                    const p = Math.min(s.t / s.dur, 1);
+                    const eased = 1 - Math.pow(1 - p, 3);
+                    s.node.setAttribute("r", (4 + eased * s.maxR).toFixed(1));
+                    s.node.setAttribute("stroke-width", (5 * (1 - eased) + 0.3).toFixed(2));
+                    s.node.setAttribute("opacity", (1 - eased).toFixed(3));
+                    if (p >= 1) {
+                        s.node.remove();
+                        shockRings.splice(i, 1);
+                    }
+                }
+
+                if (!introBurstDone && t - started > 1.1) {
+                    introBurstDone = true;
+                    const r = svg.getBoundingClientRect();
+                    for (let i = 0; i < 22; i++) {
+                        spawnSpark(
+                            r.left + r.width * (0.30 + Math.random() * 0.40),
+                            r.top + r.height * (0.10 + Math.random() * 0.30),
+                            false
+                        );
+                    }
+                }
+
+                drawFX(dt, t);
+                requestAnimationFrame(tick);
+            }
+
+            /* ==========================================================
+               18. LETTER — simple, elegant reveal
+               (text content is NOT split, duplicated, or modified)
+               ========================================================== */
+            (function setupLetter() {
+                const items = document.querySelectorAll(".reveal");
+
+                if (!("IntersectionObserver" in window)) {
+                    items.forEach((n) => n.classList.add("in"));
+                    return;
+                }
+
+                const io = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("in");
+                            io.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
+
+                items.forEach((n, i) => {
+                    // gentle cascade for items entering together
+                    n.style.transitionDelay = (Math.min(i * 0.05, 0.4)) + "s";
+                    io.observe(n);
+                });
+            })();
+
+            /* ==========================================================
+               19. GO
+               ========================================================== */
+            measureRect();
+            requestAnimationFrame((n) => {
+                last = n;
+                tick(n);
+                setTimeout(() => stage.classList.add("loaded"), 80);
+            });
+        })();
+    </script>
+</body>
+
+</html>
