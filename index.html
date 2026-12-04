@@ -5,16 +5,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#1a0a14" />
-    <title>i love you babyy</title>
+    <title>for my princess ♡</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Parisienne&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
         rel="stylesheet">
     <style>
         /* ==========================================================
-     0. RESET + ROOT
-     ======================================================== */
+           0. RESET + ROOT
+           ========================================================== */
         :root {
             --gold: #f4d5a8;
             --gold-soft: rgba(244, 213, 168, .55);
@@ -23,6 +23,9 @@
             --rose-soft: #e9b3c6;
             --ink: #fff4f8;
             --shadow-deep: 0 40px 110px rgba(0, 0, 0, .58);
+            --font-body: 'Lora', Georgia, 'Times New Roman', serif;
+            --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            --font-script: 'Great Vibes', 'Brush Script MT', cursive;
         }
 
         *,
@@ -42,10 +45,14 @@
             min-height: 100vh;
             min-height: 100dvh;
             color: var(--ink);
-            font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+            font-family: var(--font-body);
             background: radial-gradient(circle at 50% 4%, #4d1c32 0%, #2b1021 32%, #140811 64%, #060203 100%);
             overflow-x: hidden;
             position: relative;
+        }
+
+        body.locked {
+            overflow: hidden;
         }
 
         body::before {
@@ -77,8 +84,214 @@
         }
 
         /* ==========================================================
-     1. HERO (bouquet) — untouched
-     ========================================================== */
+           0b. INTRO
+           ========================================================== */
+        .intro {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background:
+                radial-gradient(circle at 50% 36%, rgba(96, 32, 64, .96) 0%, rgba(42, 13, 30, .98) 44%, #070208 100%);
+            transition: opacity 1.15s ease, visibility 1.15s ease;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .intro::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(ellipse at 50% 50%, transparent 38%, rgba(0, 0, 0, .6) 100%);
+        }
+
+        .intro.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .intro-inner {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 14px;
+            padding: 12px;
+        }
+
+        .intro-eyebrow {
+            margin: 0;
+            font-family: var(--font-body);
+            font-size: clamp(9.5px, 1.8vw, 11px);
+            letter-spacing: .42em;
+            text-indent: .42em;
+            text-transform: uppercase;
+            color: rgba(255, 220, 235, .58);
+            transition: opacity .5s ease;
+        }
+
+        .intro-title {
+            margin: 0;
+            font-family: var(--font-script);
+            font-weight: 400;
+            font-size: clamp(2.4rem, 8vw, 4rem);
+            line-height: 1.1;
+            color: #fff1e2;
+            transition: opacity .5s ease;
+        }
+
+        @supports ((-webkit-background-clip:text) or (background-clip:text)) {
+            .intro-title {
+                background: linear-gradient(180deg, #fff7ea 0%, #ffe4d8 50%, #f9c4d2 100%);
+                -webkit-background-clip: text;
+                background-clip: text;
+                -webkit-text-fill-color: transparent;
+                filter: drop-shadow(0 4px 20px rgba(255, 150, 180, .28));
+            }
+        }
+
+        .seal-wrap {
+            position: relative;
+            display: grid;
+            place-items: center;
+            margin: clamp(10px, 3vw, 22px) 0 4px;
+        }
+
+        .seal-wrap::before {
+            content: "";
+            position: absolute;
+            width: clamp(180px, 42vw, 230px);
+            height: clamp(180px, 42vw, 230px);
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 140, 180, .22), transparent 62%);
+            animation: sealGlow 4.2s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes sealGlow {
+
+            0%,
+            100% {
+                transform: scale(.88);
+                opacity: .55
+            }
+
+            50% {
+                transform: scale(1.06);
+                opacity: 1
+            }
+        }
+
+        .seal-btn {
+            position: relative;
+            width: clamp(88px, 19vw, 106px);
+            height: clamp(88px, 19vw, 106px);
+            border-radius: 50%;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            font-family: var(--font-script);
+            font-size: clamp(38px, 8.5vw, 48px);
+            line-height: 1;
+            color: #ffe0e9;
+            background: radial-gradient(circle at 34% 28%, #f0769b 0%, #c93870 30%, #8f1840 72%, #6d0e30 100%);
+            box-shadow:
+                0 18px 44px rgba(80, 10, 35, .62),
+                inset 0 4px 10px rgba(255, 220, 235, .35),
+                inset 0 -3px 8px rgba(60, 5, 25, .4),
+                0 0 0 1px rgba(255, 210, 228, .25);
+            animation: sealFloat 3.8s ease-in-out infinite;
+            transition: transform .3s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .seal-btn::after {
+            content: "";
+            position: absolute;
+            inset: 9%;
+            border-radius: 50%;
+            border: 1px dashed rgba(255, 220, 235, .30);
+            pointer-events: none;
+        }
+
+        .seal-btn:hover {
+            transform: scale(1.06);
+        }
+
+        .seal-btn:focus-visible {
+            outline: 2px solid rgba(255, 220, 240, .8);
+            outline-offset: 6px;
+        }
+
+        @keyframes sealFloat {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-7px)
+            }
+        }
+
+        .intro.open .seal-btn {
+            animation: sealBreak .95s cubic-bezier(.3, .7, .2, 1) forwards;
+        }
+
+        @keyframes sealBreak {
+            0% {
+                transform: scale(1) rotate(0)
+            }
+
+            18% {
+                transform: scale(1.14) rotate(-4deg)
+            }
+
+            36% {
+                transform: scale(1.05) rotate(5deg)
+            }
+
+            62% {
+                transform: scale(.92) rotate(-2deg);
+                opacity: 1
+            }
+
+            100% {
+                transform: scale(.2) rotate(20deg);
+                opacity: 0;
+                filter: blur(6px)
+            }
+        }
+
+        .intro.open .intro-eyebrow,
+        .intro.open .intro-title,
+        .intro.open .intro-hint {
+            opacity: 0;
+            transition: opacity .45s ease;
+        }
+
+        .intro-hint {
+            margin: 6px 0 0;
+            font-family: var(--font-body);
+            font-size: clamp(9px, 1.7vw, 10.5px);
+            letter-spacing: .36em;
+            text-indent: .36em;
+            text-transform: uppercase;
+            color: rgba(255, 225, 240, .55);
+            animation: pulse 3.6s ease-in-out infinite;
+        }
+
+        /* ==========================================================
+           1. HERO (bouquet)
+           ========================================================== */
         .hero {
             min-height: 100vh;
             min-height: 100dvh;
@@ -96,7 +309,7 @@
             filter: drop-shadow(0 48px 70px rgba(0, 0, 0, .46));
             will-change: transform;
             transform: translate3d(0, 0, 0);
-            transition: filter .6s ease, opacity 1.4s ease;
+            transition: filter .6s ease, opacity 1.6s ease;
             touch-action: manipulation;
             opacity: 0;
         }
@@ -128,7 +341,7 @@
             white-space: nowrap;
             animation: pulse 3.6s ease-in-out infinite;
             user-select: none;
-            font-family: Georgia, serif;
+            font-family: var(--font-body);
             pointer-events: none;
         }
 
@@ -153,7 +366,7 @@
             font-size: clamp(8px, 1.4vw, 10px);
             letter-spacing: .4em;
             text-transform: uppercase;
-            font-family: Georgia, serif;
+            font-family: var(--font-body);
             animation: cue 2.8s ease-in-out infinite;
             user-select: none;
             pointer-events: none;
@@ -224,14 +437,14 @@
         }
 
         /* ==========================================================
-     2. LETTER — refined typography & presentation
-     ========================================================== */
+           2. LETTER
+           ========================================================== */
         .letter-section {
             min-height: 100vh;
             min-height: 100dvh;
             display: grid;
             place-items: center;
-            padding: clamp(40px, 6vw, 60px) clamp(14px, 3vw, 24px) clamp(80px, 10vw, 140px);
+            padding: clamp(40px, 6vw, 60px) clamp(14px, 3vw, 24px) clamp(70px, 9vw, 120px);
             position: relative;
             z-index: 40;
         }
@@ -366,7 +579,7 @@
             border-radius: 50%;
             display: grid;
             place-items: center;
-            font-family: "Parisienne", "Brush Script MT", cursive;
+            font-family: var(--font-script);
             font-size: clamp(24px, 4.6vw, 32px);
             color: #ffe0e9;
             background: radial-gradient(circle at 34% 28%, #f0769b 0%, #c93870 30%, #8f1840 72%, #6d0e30 100%);
@@ -399,14 +612,13 @@
             font-size: clamp(10px, 1.9vw, 11.5px);
             letter-spacing: .42em;
             text-transform: uppercase;
-            font-family: "Cormorant Garamond", Georgia, serif;
+            font-family: var(--font-body);
             font-weight: 500;
             text-indent: .42em;
             z-index: 3;
             line-height: 1.4;
         }
 
-        /* Floral flourish above heading */
         .floral-flourish {
             display: flex;
             justify-content: center;
@@ -427,10 +639,11 @@
         h1#letter-h1 {
             position: relative;
             margin: 0 0 clamp(20px, 3.6vw, 30px);
-            font-family: "Parisienne", "Brush Script MT", "Lucida Handwriting", cursive;
-            font-size: clamp(2.55rem, 8vw, 5.2rem);
-            line-height: 1.05;
-            font-weight: 400;
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: clamp(2rem, 5.6vw, 3.6rem);
+            line-height: 1.15;
+            font-weight: 500;
             color: #fff1e2;
             text-shadow:
                 0 0 32px rgba(255, 190, 215, .35),
@@ -474,10 +687,10 @@
 
         .letter p {
             position: relative;
-            margin: 0 0 1.5em;
+            margin: 0 0 1.3em;
             color: var(--ivory);
-            font-size: clamp(1.06rem, 2.35vw, 1.22rem);
-            line-height: 2;
+            font-size: clamp(1.04rem, 2.2vw, 1.16rem);
+            line-height: 1.95;
             letter-spacing: .012em;
             font-weight: 400;
             z-index: 3;
@@ -499,7 +712,7 @@
         .signature {
             margin-top: clamp(34px, 5vw, 46px) !important;
             text-align: right;
-            font-family: "Parisienne", "Brush Script MT", cursive;
+            font-family: var(--font-script);
             font-size: clamp(1.9rem, 4.8vw, 2.9rem) !important;
             line-height: 1.4 !important;
             color: #ffd6e2 !important;
@@ -525,7 +738,7 @@
             }
         }
 
-        /* Reveal (paragraphs, dividers, heading) — single gentle fade-up */
+        /* Reveal */
         .reveal {
             opacity: 0;
             transform: translateY(20px);
@@ -549,8 +762,410 @@
         }
 
         /* ==========================================================
-     3. RESPONSIVE
-     ========================================================== */
+           3. FROM MY HEART
+           ========================================================== */
+        .heart-section {
+            position: relative;
+            z-index: 40;
+            padding: clamp(56px, 9vw, 110px) clamp(16px, 4vw, 24px) clamp(40px, 6vw, 70px);
+        }
+
+        .heart-inner {
+            max-width: 660px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .heart-lines {
+            margin-top: clamp(30px, 5vw, 48px);
+        }
+
+        .heart-line {
+            margin: 0 auto;
+            max-width: 580px;
+            font-size: clamp(1.05rem, 2.3vw, 1.18rem);
+            line-height: 2.05;
+            color: var(--ivory);
+            text-wrap: pretty;
+        }
+
+        .heart-divider {
+            margin: clamp(22px, 3.5vw, 32px) auto;
+            color: var(--gold-soft);
+            font-size: 14px;
+            letter-spacing: .3em;
+            text-indent: 0;
+        }
+
+        .section-title {
+            margin: 0 0 18px;
+            font-family: var(--font-display);
+            font-style: italic;
+            font-weight: 500;
+            font-size: clamp(1.9rem, 5.4vw, 3.2rem);
+            line-height: 1.15;
+            color: #fff1e2;
+            text-shadow: 0 0 30px rgba(255, 190, 215, .3);
+        }
+
+        @supports ((-webkit-background-clip:text) or (background-clip:text)) {
+            .section-title {
+                background: linear-gradient(180deg, #fff7ea 0%, #ffe0d2 50%, #f6bccd 100%);
+                -webkit-background-clip: text;
+                background-clip: text;
+                -webkit-text-fill-color: transparent;
+                text-shadow: none;
+                filter: drop-shadow(0 4px 18px rgba(255, 150, 180, .22));
+            }
+        }
+
+        .section-sub {
+            margin: 0 auto;
+            max-width: 560px;
+            font-size: clamp(1rem, 2.2vw, 1.12rem);
+            line-height: 1.95;
+            color: var(--ivory-soft);
+        }
+
+        /* ==========================================================
+           4. BREATHE
+           ========================================================== */
+        .breathe-section {
+            position: relative;
+            z-index: 40;
+            padding: clamp(30px, 5vw, 60px) clamp(16px, 4vw, 24px) clamp(50px, 7vw, 90px);
+        }
+
+        .breathe-inner {
+            max-width: 620px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .breathe-orb {
+            position: relative;
+            width: clamp(140px, 32vw, 180px);
+            height: clamp(140px, 32vw, 180px);
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            margin: 24px auto 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            transition: transform .4s ease;
+        }
+
+        .breathe-orb:hover {
+            transform: scale(1.03);
+        }
+
+        .breathe-orb:focus-visible {
+            outline: 2px solid rgba(255, 220, 240, .6);
+            outline-offset: 8px;
+        }
+
+        .breathe-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 200, 225, .30);
+            animation: breatheRing 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .breathe-ring-2 {
+            inset: 18%;
+            animation-delay: 4s;
+            animation-duration: 8s;
+        }
+
+        .breathe-core {
+            position: absolute;
+            inset: 32%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 35%, rgba(255, 200, 225, .6), rgba(200, 80, 130, .25));
+            box-shadow: 0 0 40px rgba(232, 100, 150, .35);
+            animation: breatheCore 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .breathe-text {
+            position: relative;
+            z-index: 2;
+            font-family: var(--font-script);
+            font-size: clamp(1.3rem, 3vw, 1.6rem);
+            color: #ffe8f0;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, .3);
+            letter-spacing: .05em;
+            pointer-events: none;
+        }
+
+        @keyframes breatheRing {
+
+            0%,
+            100% {
+                transform: scale(0.9);
+                opacity: 0.3;
+            }
+
+            50% {
+                transform: scale(1.15);
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes breatheCore {
+
+            0%,
+            100% {
+                transform: scale(0.85);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        .breathe-msg {
+            margin: 24px auto 0;
+            font-family: var(--font-script);
+            font-size: clamp(1.2rem, 2.6vw, 1.4rem);
+            color: #ffd9e6;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            min-height: 1.5em;
+        }
+
+        .breathe-msg.show {
+            opacity: 1;
+        }
+
+        /* ==========================================================
+           5. FORGIVE
+           ========================================================== */
+        .forgive-section {
+            position: relative;
+            z-index: 40;
+            padding: clamp(30px, 5vw, 60px) clamp(16px, 4vw, 24px) clamp(70px, 9vw, 120px);
+        }
+
+        .forgive {
+            max-width: 640px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .forgive-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+            margin-top: clamp(24px, 3.6vw, 32px);
+        }
+
+        .btn {
+            appearance: none;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-size: clamp(.98rem, 2.1vw, 1.06rem);
+            letter-spacing: .07em;
+            padding: 14px 28px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 210, 228, .30);
+            background: linear-gradient(160deg, rgba(232, 120, 160, .24), rgba(140, 30, 70, .30));
+            color: #ffeaf2;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 255, 255, .10);
+            transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease, opacity .4s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 220, 240, .58);
+            box-shadow: 0 18px 46px rgba(200, 60, 110, .30), inset 0 1px 0 rgba(255, 255, 255, .14);
+        }
+
+        .btn:focus-visible {
+            outline: 2px solid rgba(255, 220, 240, .8);
+            outline-offset: 4px;
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, .035);
+            border-color: rgba(255, 220, 240, .18);
+            color: rgba(255, 232, 242, .82);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .22);
+        }
+
+        .btn.chosen {
+            border-color: rgba(255, 220, 240, .7);
+            box-shadow: 0 0 0 1px rgba(255, 220, 240, .35), 0 18px 50px rgba(220, 70, 125, .38);
+        }
+
+        .btn.faded {
+            opacity: .45;
+        }
+
+        .forgive-response {
+            margin: 26px auto 0;
+            max-width: 560px;
+            font-size: clamp(1.05rem, 2.3vw, 1.18rem);
+            line-height: 1.95;
+            color: #fff1f6;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity .9s ease, transform .9s ease;
+            text-wrap: pretty;
+        }
+
+        .forgive-response.show {
+            opacity: 1;
+            transform: none;
+        }
+
+        .h {
+            color: #f9a9c5;
+        }
+
+        /* ==========================================================
+           6. FOOTER + MUSIC
+           ========================================================== */
+        .footer {
+            position: relative;
+            z-index: 40;
+            text-align: center;
+            padding: 0 20px clamp(56px, 8vw, 90px);
+            color: rgba(255, 220, 235, .42);
+            font-size: clamp(10.5px, 1.9vw, 12px);
+            letter-spacing: .34em;
+            text-indent: .34em;
+            text-transform: uppercase;
+        }
+
+        .footer p {
+            margin: 0;
+        }
+
+        .footer .sig {
+            margin-top: 12px;
+            text-indent: 0;
+            letter-spacing: .02em;
+            text-transform: none;
+            font-family: var(--font-script);
+            font-size: clamp(1.35rem, 3.2vw, 1.7rem);
+            color: #f9c9da;
+        }
+
+        .music-btn {
+            position: fixed;
+            right: max(14px, env(safe-area-inset-right));
+            bottom: max(14px, env(safe-area-inset-bottom));
+            z-index: 60;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 210, 228, .22);
+            background: rgba(30, 10, 20, .58);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: #ffd9e6;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: opacity .6s ease, transform .6s ease, border-color .3s ease;
+        }
+
+        .music-btn.show {
+            opacity: .85;
+            transform: none;
+            pointer-events: auto;
+        }
+
+        .music-btn:hover {
+            opacity: 1;
+            border-color: rgba(255, 220, 240, .5);
+        }
+
+        .music-btn:focus-visible {
+            outline: 2px solid rgba(255, 220, 240, .8);
+            outline-offset: 3px;
+        }
+
+        .music-btn svg {
+            width: 19px;
+            height: 19px;
+        }
+
+        .music-btn .mute-line {
+            opacity: 0;
+            transition: opacity .3s ease;
+        }
+
+        .music-btn.is-off .mute-line {
+            opacity: 1;
+        }
+
+        /* ==========================================================
+           7. PETAL ANIMATIONS
+           ========================================================== */
+        .petal-wobble {
+            animation: petalWobble var(--d, 4s) ease-in-out infinite;
+            transform-origin: 0 0;
+        }
+
+        @keyframes petalWobble {
+
+            0%,
+            100% {
+                transform: rotate(calc(var(--w, 0.2deg) * -1));
+            }
+
+            50% {
+                transform: rotate(var(--w, 0.2deg));
+            }
+        }
+
+        .sheen {
+            animation: petalSheen 7s ease-in-out infinite;
+        }
+
+        @keyframes petalSheen {
+
+            0%,
+            100% {
+                opacity: 0.35;
+            }
+
+            50% {
+                opacity: 0.65;
+            }
+        }
+
+        .bouquet-float {
+            animation: bouquetFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes bouquetFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-4px);
+            }
+        }
+
+        /* ==========================================================
+           8. RESPONSIVE
+           ========================================================== */
         @media (max-width:460px) {
             .letter {
                 padding: clamp(34px, 8vw, 46px) clamp(20px, 5.5vw, 28px);
@@ -558,13 +1173,13 @@
             }
 
             .letter p {
-                font-size: 1.02rem;
-                line-height: 1.9;
-                margin-bottom: 1.4em;
+                font-size: 1.0rem;
+                line-height: 1.85;
+                margin-bottom: 1.2em;
             }
 
             h1#letter-h1 {
-                font-size: clamp(2.1rem, 10vw, 2.8rem);
+                font-size: clamp(1.8rem, 7.6vw, 2.4rem);
                 margin-bottom: 18px
             }
 
@@ -608,6 +1223,12 @@
                 bottom: -5.5%;
                 letter-spacing: .2em
             }
+
+            .btn {
+                padding: 13px 22px;
+                width: 100%;
+                max-width: 300px;
+            }
         }
 
         @media (max-width:340px) {
@@ -617,13 +1238,13 @@
             }
 
             .letter p {
-                font-size: .98rem;
-                line-height: 1.86;
-                margin-bottom: 1.3em
+                font-size: .96rem;
+                line-height: 1.8;
+                margin-bottom: 1.1em
             }
 
             h1#letter-h1 {
-                font-size: 1.95rem
+                font-size: 1.7rem
             }
 
             .eyebrow {
@@ -665,10 +1286,7 @@
                 width: min(65vw, 60dvh)
             }
 
-            .hint {
-                display: none
-            }
-
+            .hint,
             .scroll-cue {
                 display: none
             }
@@ -685,6 +1303,10 @@
             .letter {
                 padding: 36px 40px
             }
+
+            .intro-inner {
+                gap: 8px;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -694,7 +1316,14 @@
             .glint,
             .wax,
             .scroll-cue,
-            .signature .sig-name {
+            .signature .sig-name,
+            .seal-btn,
+            .seal-wrap::before,
+            .petal-wobble,
+            .sheen,
+            .breathe-ring,
+            .breathe-core,
+            .bouquet-float {
                 animation: none
             }
 
@@ -706,28 +1335,52 @@
             }
 
             #stage {
-                transition: none;
+                transition: opacity .01s;
                 opacity: 1
+            }
+
+            .intro.open .seal-btn {
+                animation-duration: .01s;
             }
         }
     </style>
 </head>
 
-<body>
+<body class="locked">
+
+    <!-- ==========================================================
+         INTRO
+    ========================================================== -->
+    <div class="intro" id="intro" role="dialog" aria-label="A little gift for you">
+        <div class="intro-inner">
+            <p class="intro-eyebrow">a little gift for youuu</p>
+            <h2 class="intro-title">for my sweet little princess</h2>
+            <div class="seal-wrap">
+                <button class="seal-btn" id="sealBtn" type="button" aria-label="Tap to open your gift">B</button>
+            </div>
+            <p class="intro-hint">Tap the seal to reveal your surprise ♡<span aria-hidden="true">✦</span></p>
+        </div>
+    </div>
 
     <canvas id="fx" aria-hidden="true"></canvas>
 
     <main>
+        <!-- ==========================================================
+             HERO — the bouquet
+        ========================================================== -->
         <section class="hero">
             <div id="stage" title="Touch the bouquet ✦" role="button" tabindex="0"
                 aria-label="A bouquet of lilies. Touch to make it shine.">
                 <svg id="bouquet" viewBox="0 0 900 1000" preserveAspectRatio="xMidYMid meet" role="img"
                     aria-label="A hand-crafted bouquet of lilies for my princess"></svg>
-                <div class="hint">i love you sooooo muchhhh my little babyyyy</div>
+                <div class="hint">My princess, keep scrolling ♡</div>
             </div>
-            <div class="scroll-cue">scroll for my letter babyyy</div>
+            <div class="scroll-cue">mwahhhhh</div>
         </section>
 
+        <!-- ==========================================================
+             LETTER
+        ========================================================== -->
         <section class="letter-section">
             <article class="letter" id="letter">
                 <div class="texture" aria-hidden="true"></div>
@@ -771,65 +1424,50 @@
 
                 <div class="floral-flourish reveal" aria-hidden="true">
                     <svg viewBox="0 0 140 16" fill="none" stroke="currentColor" stroke-linecap="round">
-                        <!-- Left vine -->
                         <path d="M 8 8 C 25 5, 45 11, 60 8" stroke-width="0.8" opacity="0.55" fill="none" />
-                        <!-- Left leaf -->
                         <path d="M 32 7 C 32 3, 37 2, 40 4 C 38 8, 34 9, 32 7 Z" fill="currentColor" stroke="none"
                             opacity="0.45" />
-                        <!-- Center flower -->
                         <circle cx="70" cy="8" r="2.4" fill="currentColor" stroke="none" opacity="0.55" />
                         <circle cx="70" cy="8" r="1" fill="#ffd5e2" stroke="none" opacity="0.95" />
                         <circle cx="70" cy="3.4" r="1.1" fill="currentColor" stroke="none" opacity="0.4" />
                         <circle cx="70" cy="12.6" r="1.1" fill="currentColor" stroke="none" opacity="0.4" />
                         <circle cx="65.4" cy="8" r="1.1" fill="currentColor" stroke="none" opacity="0.4" />
                         <circle cx="74.6" cy="8" r="1.1" fill="currentColor" stroke="none" opacity="0.4" />
-                        <!-- Right vine -->
                         <path d="M 80 8 C 95 11, 115 5, 132 8" stroke-width="0.8" opacity="0.55" fill="none" />
-                        <!-- Right leaf -->
                         <path d="M 108 9 C 108 13, 103 14, 100 12 C 102 8, 106 7, 108 9 Z" fill="currentColor"
                             stroke="none" opacity="0.45" />
                     </svg>
                 </div>
 
-                <h1 id="letter-h1" class="reveal" aria-label="My princess ♡">My princess ♡</h1>
+                <h1 id="letter-h1" class="reveal" aria-label="I'm sorry, my princess">I'm sorry, my princess</h1>
 
                 <div class="divider reveal">❧</div>
 
-                <p class="reveal" data-words="1">
-                    My princess, I am truly, deeply sorry. I know how excited you were for January 4 because you
-                    believed I remembered your birthday. When I couldn't remember it, I made you feel that something so
-                    important to you wasn't important to me. I understand why that hurt you, and I wish I had been more
-                    thoughtful.
+                <p class="reveal">
+                    My little princess, I'm truly so sorry. I know how much your birthday means to you, but I let you
+                    down. I never wanted to make you feel like you weren't important to me. I'm truly sorry.
                 </p>
 
-                <p class="reveal" data-words="1">
-                    I don't want to make excuses or keep saying sorry without showing you that I mean it. I know you've
-                    had to accept my apologies before, and I don't want you to feel that your forgiveness is something I
-                    take for granted.
+                <p class="reveal">
+                    I don't want to make excuses for my mistake. Your forgiveness is a gift that I want to earn every
+                    day through my actions and the way I treat you, never something I expect.
                 </p>
 
-                <p class="reveal" data-words="1">
-                    I promise, from the bottom of my heart, that it will never happen again. You shouldn't have to
-                    remind me. I want my actions to show you that I care.
+                <p class="reveal">
+                    That's why I want to show you my apology through my actions. Your birthday is still coming, and I
+                    want January 4 to be the most beautiful day for you, because you deserve to feel remembered,
+                    appreciated, cared for, and loved.
                 </p>
 
-                <p class="reveal" data-words="1">
-                    Your birthday is still coming, babyyy, and I genuinely want January 4 to be a very beautiful day for
-                    youu. You deserve to feel remembered, appreciated, and special.
+                <p class="reveal">
+                    I made this bouquet for you because I know how much you love flowers, and because I wanted to give
+                    you something that I had spent time on, made with so much thought and love, and that carries a
+                    little piece of my heart.
                 </p>
 
-                <p class="reveal" data-words="1">
-                    I made this little bouquet especially for you because I know how much you love flowers. I hope it
-                    brings a little happiness to your heart.
-                </p>
-
-                <p class="reveal" data-words="1">
-                    I love you sooooo muchhh, my babyyy. I'm truly grateful to Allah for bringing you into my life.
-                </p>
-
-                <p class="reveal" data-words="1">
-                    I'm not asking you to forgive me right away. I just want you to know that I understand, I'm
-                    genuinely sorry, and I want to do better.
+                <p class="reveal">
+                    I love you sooooo muchhhh, my dearesttt. I thank Allah every day for having you in my life. Take all
+                    the time you need for yourself. I will respect that.
                 </p>
 
                 <p class="signature reveal">With all my love,<br><span class="sig-name">Taha ♡</span></p>
@@ -837,7 +1475,93 @@
                 <div class="divider reveal">♡</div>
             </article>
         </section>
+
+        <!-- ==========================================================
+             FROM MY HEART
+        ========================================================== -->
+        <section class="heart-section">
+            <div class="heart-inner">
+                <p class="eyebrow reveal">from my heart to yours</p>
+                <h2 class="section-title reveal">Three things I want you to know ♡</h2>
+
+                <div class="heart-lines">
+                    <p class="heart-line reveal">
+                        I want my actions to show you that I'm learning from my mistakes.
+                    </p>
+
+                    <div class="heart-divider reveal" aria-hidden="true">✦</div>
+
+                    <p class="heart-line reveal">
+                        I want to make more effort to remember the things that are important to you, even the little
+                        things you might not think to remind me of.
+                    </p>
+
+                    <div class="heart-divider reveal" aria-hidden="true">✦</div>
+
+                    <p class="heart-line reveal">
+                        I want to be the person who sees you, remembers you, and chooses you — every ordinary day.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             BREATHE WITH ME
+        ========================================================== -->
+        <section class="breathe-section">
+            <div class="breathe-inner">
+                <p class="eyebrow reveal">if it feels heavy</p>
+                <h2 class="section-title reveal">breathe with me</h2>
+                <p class="section-sub reveal">You don't have to carry this alone. Just breathe with me — in… and out.
+                    I'm right here.</p>
+
+                <button class="breathe-orb reveal" id="breatheOrb" type="button" aria-label="Breathe with me">
+                    <span class="breathe-ring" aria-hidden="true"></span>
+                    <span class="breathe-ring breathe-ring-2" aria-hidden="true"></span>
+                    <span class="breathe-core" aria-hidden="true"></span>
+                    <span class="breathe-text">breathe my babyy</span>
+                </button>
+
+                <p class="breathe-msg" id="breatheMsg" role="status" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             FORGIVE
+        ========================================================== -->
+        <section class="forgive-section">
+            <div class="forgive">
+                <p class="eyebrow reveal">when you're ready</p>
+                <h2 class="section-title reveal">will you let me make it up to you?</h2>
+                <p class="section-sub reveal">No pressure, my love. Take all the time you need — I will respect that.
+                </p>
+
+                <div class="forgive-buttons reveal">
+                    <button class="btn btn-primary" id="forgiveYes" type="button">yes, i forgive you Taha <span
+                            class="h">♡</span></button>
+                    <button class="btn btn-ghost" id="forgiveLater" type="button">i need a little time</button>
+                </div>
+
+                <p class="forgive-response" id="forgiveResponse" role="status" aria-live="polite"><span
+                        id="forgiveResponseText"></span></p>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>for my little princess· always</p>
+            <p class="sig">your boy ♡</p>
+        </footer>
     </main>
+
+    <button class="music-btn" id="musicBtn" type="button" aria-label="Toggle music" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 17.5V5.6l10-1.9v11.9" />
+            <circle cx="6.4" cy="17.6" r="2.6" />
+            <circle cx="16.4" cy="15.8" r="2.6" />
+            <path class="mute-line" d="M3.5 3.5 20.5 20.5" />
+        </svg>
+    </button>
 
     <script>
         (() => {
@@ -860,11 +1584,6 @@
 
             const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 
-            const easeOutBack = (x) => {
-                const c1 = 1.70158, c3 = c1 + 1;
-                return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
-            };
-
             const mulberry32 = (a) => () => {
                 a |= 0; a = (a + 0x6D2B79F5) | 0;
                 let t = Math.imul(a ^ (a >>> 15), 1 | a);
@@ -877,53 +1596,69 @@
             const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             const isSmall = window.innerWidth < 720;
 
+            function darken(hex, amount) {
+                const num = parseInt(hex.replace("#", ""), 16);
+                const r = Math.max(0, ((num >> 16) & 0xFF) * (1 - amount));
+                const g = Math.max(0, ((num >> 8) & 0xFF) * (1 - amount));
+                const b = Math.max(0, (num & 0xFF) * (1 - amount));
+                return `rgb(${r | 0},${g | 0},${b | 0})`;
+            }
+
             /* ==========================================================
-               1. PALETTES
+               1. PALETTES — richer, with glow colour
                ========================================================== */
             const PALETTES = [
                 {
                     stops: [
-                        [0.00, "#8a9636"], [0.05, "#bcc96c"], [0.14, "#eeefc0"],
-                        [0.30, "#fffdf2"], [0.50, "#fffaf5"], [0.70, "#fdecef"],
-                        [0.86, "#f8d0dd"], [0.95, "#efb3c8"], [1.00, "#e39ab2"]
+                        [0.00, "#5e6e22"], [0.04, "#8a9c3c"], [0.10, "#c8d47a"],
+                        [0.18, "#eaf0b8"], [0.28, "#fdfdef"], [0.40, "#fffdf8"],
+                        [0.52, "#fffafd"], [0.64, "#fef2f5"], [0.74, "#fce4ec"],
+                        [0.83, "#f9d2de"], [0.91, "#f4bccd"], [0.97, "#eda8bd"], [1.00, "#e294ae"]
                     ],
-                    throat: "#8a9c3a", throatDeep: "#6f7f24",
+                    throat: "#6a7c26", throatDeep: "#4f5f14",
                     speck: null, filament: "#fdf8e8",
-                    veinDark: "rgba(180,140,150,0.32)", edge: "rgba(200,140,165,0.38)",
-                    anther: ["#ffd89a", "#e39a44", "#a9511a"]
+                    veinDark: "rgba(150,120,130,0.28)", edge: "rgba(190,140,160,0.35)",
+                    anther: ["#ffe0a8", "#e8a855", "#a95a20"],
+                    glow: "#c8a040"
                 },
                 {
                     stops: [
-                        [0.00, "#a5a04c"], [0.05, "#e4d99c"], [0.14, "#fcf2d6"],
-                        [0.30, "#fff4f6"], [0.50, "#ffe4ec"], [0.68, "#ffc9dc"],
-                        [0.83, "#fda8c4"], [0.93, "#f487a9"], [1.00, "#e26c92"]
+                        [0.00, "#7a7440"], [0.04, "#b8a858"], [0.10, "#e0d088"],
+                        [0.20, "#f8eec4"], [0.32, "#fff8f0"], [0.44, "#ffeef4"],
+                        [0.56, "#ffdce8"], [0.68, "#ffc8da"], [0.78, "#fda8c4"],
+                        [0.87, "#f88aac"], [0.94, "#ee7098"], [1.00, "#e05c86"]
                     ],
-                    throat: "#b0427a", throatDeep: "#8a2860",
+                    throat: "#a83a70", throatDeep: "#7a2058",
                     speck: "#a83468", filament: "#fdf3e3",
-                    veinDark: "rgba(190,90,130,0.34)", edge: "rgba(215,120,155,0.40)",
-                    anther: ["#ffd08e", "#d4762c", "#8f3c11"]
+                    veinDark: "rgba(180,80,120,0.32)", edge: "rgba(215,120,155,0.38)",
+                    anther: ["#ffd08e", "#d4762c", "#8f3c11"],
+                    glow: "#d060a0"
                 },
                 {
                     stops: [
-                        [0.00, "#b7a44e"], [0.05, "#eedd9e"], [0.13, "#ffe6ee"],
-                        [0.28, "#ffc6d9"], [0.46, "#fa9dbc"], [0.64, "#f0729f"],
-                        [0.80, "#dd4a83"], [0.92, "#bd2465"], [1.00, "#9e1450"]
+                        [0.00, "#907c38"], [0.04, "#c8b060"], [0.10, "#ecdc98"],
+                        [0.20, "#ffe6ee"], [0.32, "#ffd0e0"], [0.46, "#faa8c4"],
+                        [0.60, "#f688ae"], [0.72, "#ee6296"], [0.83, "#d84480"],
+                        [0.92, "#be2868"], [1.00, "#a81a58"]
                     ],
-                    throat: "#6c1034", throatDeep: "#4e0824",
-                    speck: "#5c0c2c", filament: "#fbeeda",
-                    veinDark: "rgba(120,20,60,0.40)", edge: "rgba(150,40,85,0.44)",
-                    anther: ["#ffd292", "#cf6a24", "#7d330d"]
+                    throat: "#5c0c2c", throatDeep: "#40061c",
+                    speck: "#500a24", filament: "#fbeeda",
+                    veinDark: "rgba(110,15,55,0.36)", edge: "rgba(150,40,85,0.40)",
+                    anther: ["#ffd292", "#cf6a24", "#7d330d"],
+                    glow: "#c03070"
                 },
                 {
                     stops: [
-                        [0.00, "#8a7a34"], [0.06, "#d6c47c"], [0.16, "#f8edc2"],
-                        [0.34, "#fffaf0"], [0.52, "#fff3e3"], [0.70, "#fbe0c4"],
-                        [0.84, "#f5c79c"], [0.94, "#e8a877"], [1.00, "#d18b58"]
+                        [0.00, "#6e5e28"], [0.04, "#a89850"], [0.10, "#e0d090"],
+                        [0.22, "#fdf4da"], [0.36, "#fffaf0"], [0.50, "#fff4e6"],
+                        [0.64, "#fce6cc"], [0.76, "#f8d0a8"], [0.86, "#f2b888"],
+                        [0.94, "#e8a068"], [1.00, "#d88a50"]
                     ],
-                    throat: "#8e4a1c", throatDeep: "#6b3210",
-                    speck: "#a8622e", filament: "#fdf6e6",
-                    veinDark: "rgba(170,120,80,0.34)", edge: "rgba(190,140,100,0.38)",
-                    anther: ["#ffd490", "#c96a1c", "#7a360c"]
+                    throat: "#7e3e14", throatDeep: "#5c2a0a",
+                    speck: "#985626", filament: "#fdf6e6",
+                    veinDark: "rgba(160,110,70,0.30)", edge: "rgba(190,140,100,0.36)",
+                    anther: ["#ffd490", "#c96a1c", "#7a360c"],
+                    glow: "#c89040"
                 }
             ];
 
@@ -933,16 +1668,19 @@
             const defs = el("defs");
             svg.appendChild(defs);
 
+            // Stem gradient
             const stemG = el("linearGradient", { id: "stemGrad", x1: "0", y1: "0", x2: "0.45", y2: "1" });
             [[0, "#b6dd97"], [0.22, "#7bb268"], [0.48, "#4f8f52"], [0.74, "#2f6b41"], [1, "#1a4128"]]
                 .forEach(([o, c]) => stemG.appendChild(el("stop", { offset: o, "stop-color": c })));
             defs.appendChild(stemG);
 
+            // Leaf gradient
             const leafG = el("linearGradient", { id: "leafGrad", x1: "0.1", y1: "0", x2: "0.55", y2: "1" });
             [[0, "#a8d68d"], [0.20, "#7cb567"], [0.46, "#4f8f52"], [0.72, "#327247"], [1, "#1c4529"]]
                 .forEach(([o, c]) => leafG.appendChild(el("stop", { offset: o, "stop-color": c })));
             defs.appendChild(leafG);
 
+            // Paper gradient
             const paperG = el("linearGradient", { id: "paperGrad", x1: "0", y1: "0", x2: "1", y2: "0.55" });
             [[0, "#fde9ee"], [0.18, "#f7d3dd"], [0.42, "#eeb4c6"], [0.68, "#dd93ab"], [0.86, "#c7728f"], [1, "#a9556f"]]
                 .forEach(([o, c]) => paperG.appendChild(el("stop", { offset: o, "stop-color": c })));
@@ -965,83 +1703,116 @@
                 .forEach(([o, c]) => ribbonShine.appendChild(el("stop", { offset: o, "stop-color": c })));
             defs.appendChild(ribbonShine);
 
+            // Per-palette gradients
             PALETTES.forEach((p, i) => {
-                const rg = el("radialGradient", { id: `petal${i}`, cx: "0.5", cy: "1.01", r: "1.06", fx: "0.5", fy: "1.01" });
-                p.stops.forEach(([o, c]) => rg.appendChild(el("stop", { offset: o, "stop-color": c })));
-                defs.appendChild(rg);
+                // Petal gradient — linear, base to tip
+                const pg = el("linearGradient", {
+                    id: `petalGrad${i}`,
+                    x1: "0.5", y1: "1", x2: "0.5", y2: "0"
+                });
+                p.stops.forEach(([o, c]) => pg.appendChild(el("stop", { offset: o, "stop-color": c })));
+                defs.appendChild(pg);
 
+                // Outer petal (slightly darker)
+                const pgo = el("linearGradient", {
+                    id: `petalGrad${i}Outer`,
+                    x1: "0.5", y1: "1", x2: "0.5", y2: "0"
+                });
+                p.stops.forEach(([o, c]) => pgo.appendChild(el("stop", { offset: o, "stop-color": darken(c, 0.10) })));
+                defs.appendChild(pgo);
+
+                // Throat radial
                 const th = el("radialGradient", { id: `throat${i}`, cx: "0.5", cy: "0.5", r: "0.5" });
-                th.appendChild(el("stop", { offset: "0", "stop-color": p.throatDeep, "stop-opacity": "0.95" }));
-                th.appendChild(el("stop", { offset: "0.30", "stop-color": p.throat, "stop-opacity": "0.62" }));
-                th.appendChild(el("stop", { offset: "0.68", "stop-color": p.throat, "stop-opacity": "0.18" }));
+                th.appendChild(el("stop", { offset: "0", "stop-color": p.throatDeep, "stop-opacity": "0.98" }));
+                th.appendChild(el("stop", { offset: "0.25", "stop-color": p.throat, "stop-opacity": "0.72" }));
+                th.appendChild(el("stop", { offset: "0.55", "stop-color": p.throat, "stop-opacity": "0.30" }));
+                th.appendChild(el("stop", { offset: "0.80", "stop-color": p.throat, "stop-opacity": "0.08" }));
                 th.appendChild(el("stop", { offset: "1", "stop-color": p.throat, "stop-opacity": "0" }));
                 defs.appendChild(th);
 
+                // Anther gradient
                 const an = el("linearGradient", { id: `anther${i}`, x1: "0", y1: "0", x2: "0.35", y2: "1" });
                 p.anther.forEach((c, k) => an.appendChild(el("stop", { offset: k / (p.anther.length - 1), "stop-color": c })));
                 defs.appendChild(an);
+
+                // Flower glow
+                const fg = el("radialGradient", { id: `flowerGlow${i}` });
+                fg.appendChild(el("stop", { offset: "0", "stop-color": p.glow, "stop-opacity": "0.28" }));
+                fg.appendChild(el("stop", { offset: "0.42", "stop-color": p.glow, "stop-opacity": "0.10" }));
+                fg.appendChild(el("stop", { offset: "1", "stop-color": p.glow, "stop-opacity": "0" }));
+                defs.appendChild(fg);
             });
 
+            // Sheen
             const sheenG = el("linearGradient", { id: "sheen", x1: "0.08", y1: "0", x2: "0.92", y2: "1" });
             [[0, "0"], [0.26, "0.40"], [0.44, "0.05"], [0.62, "0.24"], [0.82, "0.02"], [1, "0"]]
                 .forEach(([o, op]) => sheenG.appendChild(el("stop", { offset: o, "stop-color": "#ffffff", "stop-opacity": op })));
             defs.appendChild(sheenG);
 
+            // Gloss
             const glossG = el("radialGradient", { id: "glossGrad", cx: "0.5", cy: "0.5", r: "0.5" });
             [[0, "rgba(255,255,255,0.95)"], [0.45, "rgba(255,255,255,0.35)"], [1, "rgba(255,255,255,0)"]]
                 .forEach(([o, c]) => glossG.appendChild(el("stop", { offset: o, "stop-color": c })));
             defs.appendChild(glossG);
 
+            // Head shadow
             const headShadow = el("radialGradient", { id: "headShadow" });
-            [[0, "rgba(52,10,28,0.48)"], [0.45, "rgba(52,10,28,0.22)"], [0.75, "rgba(52,10,28,0.06)"], [1, "rgba(52,10,28,0)"]]
+            [[0, "rgba(42,6,22,0.45)"], [0.45, "rgba(42,6,22,0.20)"], [0.75, "rgba(42,6,22,0.05)"], [1, "rgba(42,6,22,0)"]]
                 .forEach(([o, c]) => headShadow.appendChild(el("stop", { offset: o, "stop-color": c })));
             defs.appendChild(headShadow);
 
+            // Halo
             const haloG = el("radialGradient", { id: "halo" });
             [[0, "rgba(255,170,205,0.34)"], [0.34, "rgba(226,90,145,0.15)"], [0.7, "rgba(180,50,100,0.05)"], [1, "rgba(180,50,100,0)"]]
                 .forEach(([o, c]) => haloG.appendChild(el("stop", { offset: o, "stop-color": c })));
             defs.appendChild(haloG);
 
+            // Ground shadow
             const groundG = el("radialGradient", { id: "groundGrad" });
             [[0, "rgba(8,1,5,0.62)"], [0.45, "rgba(8,1,5,0.28)"], [0.75, "rgba(8,1,5,0.07)"], [1, "rgba(8,1,5,0)"]]
                 .forEach(([o, c]) => groundG.appendChild(el("stop", { offset: o, "stop-color": c })));
             defs.appendChild(groundG);
 
+            // Flash
             const flashG = el("radialGradient", { id: "flashGrad" });
             [[0, "rgba(255,255,255,0.95)"], [0.24, "rgba(255,235,245,0.55)"], [0.55, "rgba(255,190,220,0.16)"], [1, "rgba(255,180,215,0)"]]
                 .forEach(([o, c]) => flashG.appendChild(el("stop", { offset: o, "stop-color": c })));
             defs.appendChild(flashG);
 
+            // Star
             const starG = el("radialGradient", { id: "starGrad" });
             [[0, "rgba(255,255,255,1)"], [0.3, "rgba(255,240,250,0.7)"], [0.65, "rgba(255,205,230,0.18)"], [1, "rgba(255,190,220,0)"]]
                 .forEach(([o, c]) => starG.appendChild(el("stop", { offset: o, "stop-color": c })));
             defs.appendChild(starG);
 
             /* ==========================================================
-               3. PETAL PATHS
+               3. PETAL PATHS — realistic lily shape
                ========================================================== */
-            function lilyPetalPath(L, Wd, curl) {
-                const hw = Wd / 2;
-                const c = curl;
-                return `M 0,0
-      C ${(-hw * 0.10).toFixed(1)},${(-L * 0.05).toFixed(1)} ${(-hw * 0.50).toFixed(1)},${(-L * 0.20).toFixed(1)} ${(-hw * 0.90).toFixed(1)},${(-L * 0.42).toFixed(1)}
-      C ${(-hw * 1.05).toFixed(1)},${(-L * 0.55).toFixed(1)} ${(-hw * 0.98).toFixed(1)},${(-L * 0.72).toFixed(1)} ${(-hw * 0.62 + c * 0.4).toFixed(1)},${(-L * 0.88).toFixed(1)}
-      C ${(-hw * 0.30 + c * 0.7).toFixed(1)},${(-L * 0.96).toFixed(1)} ${(-hw * 0.08 + c * 0.95).toFixed(1)},${(-L * 0.99).toFixed(1)} ${c.toFixed(1)},${(-L).toFixed(1)}
-      C ${(hw * 0.08 + c * 0.95).toFixed(1)},${(-L * 0.99).toFixed(1)} ${(hw * 0.30 + c * 0.7).toFixed(1)},${(-L * 0.96).toFixed(1)} ${(hw * 0.62 + c * 0.4).toFixed(1)},${(-L * 0.88).toFixed(1)}
-      C ${(hw * 0.98).toFixed(1)},${(-L * 0.72).toFixed(1)} ${(hw * 1.05).toFixed(1)},${(-L * 0.55).toFixed(1)} ${(hw * 0.90).toFixed(1)},${(-L * 0.42).toFixed(1)}
-      C ${(hw * 0.50).toFixed(1)},${(-L * 0.20).toFixed(1)} ${(hw * 0.10).toFixed(1)},${(-L * 0.05).toFixed(1)} 0,0 Z`;
+            function lilyPetalPath(L, W, curl) {
+                const hw = W / 2;
+                const c = curl || 0;
+                return [
+                    `M 0,0`,
+                    `C ${-0.08 * hw},${-0.04 * L} ${-0.50 * hw},${-0.12 * L} ${-0.92 * hw},${-0.42 * L}`,
+                    `C ${-1.02 * hw},${-0.55 * L} ${-0.85 * hw},${-0.72 * L} ${-0.55 * hw + c * 0.2},${-0.82 * L}`,
+                    `C ${-0.35 * hw + c * 0.5},${-0.90 * L} ${-0.12 * hw + c * 0.8},${-0.97 * L} ${c},${-L}`,
+                    `C ${0.12 * hw + c * 0.8},${-0.97 * L} ${0.35 * hw + c * 0.5},${-0.90 * L} ${0.55 * hw + c * 0.2},${-0.82 * L}`,
+                    `C ${0.85 * hw},${-0.72 * L} ${1.02 * hw},${-0.55 * L} ${0.92 * hw},${-0.42 * L}`,
+                    `C ${0.50 * hw},${-0.12 * L} ${0.08 * hw},${-0.04 * L} 0,0`,
+                    `Z`
+                ].join(' ');
             }
 
-            function frecklePath(L, hw, seed) {
-                const rnd = mulberry32(seed);
+            function spotsPath(L, hw, seed, rnd) {
                 let d = "";
-                for (let i = 0; i < 9; i++) {
-                    const t = 0.08 + rnd() * 0.38;
-                    const halfWHere = hw * Math.pow(Math.sin(t * Math.PI * 0.92), 0.82);
-                    const spread = halfWHere * 0.68;
+                const n = 14;
+                for (let i = 0; i < n; i++) {
+                    const t = 0.10 + rnd() * 0.32;
+                    const halfWHere = hw * Math.pow(Math.sin(t * Math.PI * 0.95), 0.8);
+                    const spread = halfWHere * 0.65;
                     const cx = (rnd() * 2 - 1) * spread;
                     const cy = -L * t;
-                    const r = 0.9 + rnd() * 1.1;
+                    const r = 1.2 + rnd() * 1.6;
                     d += `M ${(cx - r).toFixed(1)} ${cy.toFixed(1)} `;
                     d += `a ${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(r * 2).toFixed(1)} 0 `;
                     d += `a ${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(-r * 2).toFixed(1)} 0 `;
@@ -1049,99 +1820,366 @@
                 return d;
             }
 
-            function veinPath(L, hw, curl) {
+            function centralVeinPath(L, hw, curl) {
+                return `M 0,0 Q ${(curl * 0.4).toFixed(1)} ${(-L * 0.5).toFixed(1)} ${curl.toFixed(1)} ${(-L * 0.94).toFixed(1)}`;
+            }
+
+            function sideVeinsPath(L, hw, curl) {
                 let d = "";
-                const offsets = [-0.55, -0.25, 0, 0.25, 0.55];
+                const offsets = [-0.50, -0.22, 0.22, 0.50];
                 offsets.forEach((k) => {
                     const ox = k * hw;
-                    d += `M 0,0 C ${(ox * 0.30).toFixed(1)},${(-L * 0.30).toFixed(1)} ${(ox * 0.80).toFixed(1)},${(-L * 0.65).toFixed(1)} ${(ox * 1.00 + curl * 0.3).toFixed(1)},${(-L * 0.88).toFixed(1)} `;
+                    d += `M 0,0 C ${(ox * 0.30).toFixed(1)},${(-L * 0.28).toFixed(1)} ${(ox * 0.70).toFixed(1)},${(-L * 0.58).toFixed(1)} ${(ox * 0.95 + curl * 0.3).toFixed(1)},${(-L * 0.82).toFixed(1)} `;
                 });
                 return d;
             }
 
+            function edgeHighlightPath(L, hw, curl) {
+                return `M ${(-hw * 0.06).toFixed(1)},${(-L * 0.04).toFixed(1)} ` +
+                    `C ${(-hw * 0.40).toFixed(1)},${(-L * 0.14).toFixed(1)} ${(-hw * 0.78).toFixed(1)},${(-L * 0.32).toFixed(1)} ${(-hw * 0.95).toFixed(1)},${(-L * 0.50).toFixed(1)} ` +
+                    `C ${(-hw * 0.90).toFixed(1)},${(-L * 0.66).toFixed(1)} ${(-hw * 0.60 + curl * 0.3).toFixed(1)},${(-L * 0.80).toFixed(1)} ${(-hw * 0.28 + curl * 0.55).toFixed(1)},${(-L * 0.90).toFixed(1)}`;
+            }
+
             /* ==========================================================
-               4. BUILD ONE PETAL
+               4. BUILD ONE PETAL — realistic layering
                ========================================================== */
             function buildPetal(L, angleDeg, pal, palIdx, opts) {
                 const rnd = mulberry32(opts.seed || 1);
-                const hw = L * (opts.aspect || 0.20);
+                const hw = (L * (opts.width || 0.42)) / 2;
                 const curl = opts.curl || 0;
-                const isFront = !!opts.freckles;
+                const isOuter = !!opts.isOuter;
 
                 const outer = el("g", { transform: `rotate(${angleDeg.toFixed(2)})` });
-
                 const wob = el("g", { class: "petal-wobble" });
-                wob.style.setProperty("--w", (0.15 + rnd() * 0.20).toFixed(2) + "deg");
-                wob.style.setProperty("--d", (rnd() * 4.5).toFixed(2) + "s");
+                wob.style.setProperty("--w", (0.08 + rnd() * 0.12).toFixed(2) + "deg");
+                wob.style.setProperty("--d", (3.5 + rnd() * 3).toFixed(2) + "s");
                 outer.appendChild(wob);
 
                 const d = lilyPetalPath(L, hw * 2, curl);
 
-                wob.appendChild(el("ellipse", {
-                    cx: 0, cy: -L * 0.14,
-                    rx: (hw * 0.85).toFixed(1), ry: (L * 0.16).toFixed(1),
-                    fill: `url(#throat${palIdx})`, opacity: "0.60"
+                // Ambient glow behind petal
+                wob.appendChild(el("path", {
+                    d,
+                    fill: "none",
+                    stroke: isOuter ? "rgba(255,180,210,0.06)" : "rgba(255,200,225,0.10)",
+                    "stroke-width": (L * 0.06).toFixed(1),
+                    "stroke-linejoin": "round"
                 }));
 
-                wob.appendChild(el("path", { d, fill: `url(#petal${palIdx})` }));
+                // Main fill
+                wob.appendChild(el("path", {
+                    d,
+                    fill: `url(#petalGrad${palIdx}${isOuter ? 'Outer' : ''})`,
+                }));
 
-                if (isFront && pal.speck) {
+                // Throat darkening at base
+                wob.appendChild(el("ellipse", {
+                    cx: 0, cy: -L * 0.06,
+                    rx: hw * 0.65, ry: L * 0.12,
+                    fill: `url(#throat${palIdx})`, opacity: isOuter ? 0.45 : 0.55
+                }));
+
+                // Spots
+                if (opts.spots && pal.speck) {
                     wob.appendChild(el("path", {
-                        d: frecklePath(L, hw, opts.seed + 17),
-                        fill: pal.speck,
-                        opacity: "0.55"
+                        d: spotsPath(L, hw, opts.seed + 17, rnd),
+                        fill: pal.speck, opacity: 0.55
                     }));
                 }
 
+                // Central vein
                 wob.appendChild(el("path", {
-                    d: veinPath(L, hw, curl),
-                    fill: "none",
-                    stroke: pal.veinDark,
-                    "stroke-width": (L * 0.006).toFixed(2),
-                    "stroke-linecap": "round",
-                    opacity: "0.42"
+                    d: centralVeinPath(L, hw, curl),
+                    fill: "none", stroke: pal.veinDark,
+                    "stroke-width": (L * 0.005).toFixed(2),
+                    "stroke-linecap": "round", opacity: 0.4
                 }));
 
+                // Side veins
+                wob.appendChild(el("path", {
+                    d: sideVeinsPath(L, hw, curl),
+                    fill: "none", stroke: pal.veinDark,
+                    "stroke-width": (L * 0.003).toFixed(2),
+                    "stroke-linecap": "round", opacity: 0.22
+                }));
+
+                // Gloss highlight
                 wob.appendChild(el("ellipse", {
-                    cx: (-hw * 0.14).toFixed(1),
-                    cy: (-L * 0.52).toFixed(1),
-                    rx: (hw * 0.22).toFixed(1),
-                    ry: (L * 0.14).toFixed(1),
-                    fill: "url(#glossGrad)",
-                    opacity: "0.55",
-                    transform: `rotate(-10 ${(-hw * 0.14).toFixed(1)} ${(-L * 0.52).toFixed(1)})`
+                    cx: -hw * 0.25, cy: -L * 0.45,
+                    rx: hw * 0.18, ry: L * 0.12,
+                    fill: "url(#glossGrad)", opacity: isOuter ? 0.30 : 0.45,
+                    transform: `rotate(-15 ${-hw * 0.25} ${-L * 0.45})`
                 }));
 
+                // Sheen
                 const sheen = el("path", {
                     d, fill: "url(#sheen)",
-                    opacity: "0.62",
+                    opacity: isOuter ? 0.30 : 0.45,
                     class: "sheen"
                 });
                 sheen.style.animationDelay = (rnd() * 5).toFixed(2) + "s";
                 wob.appendChild(sheen);
 
+                // Edge highlight
                 wob.appendChild(el("path", {
-                    d: `M ${(-hw * 0.10).toFixed(1)},${(-L * 0.05).toFixed(1)} ` +
-                        `C ${(-hw * 0.50).toFixed(1)},${(-L * 0.20).toFixed(1)} ${(-hw * 0.90).toFixed(1)},${(-L * 0.42).toFixed(1)} ${(-hw * 1.05).toFixed(1)},${(-L * 0.55).toFixed(1)} ` +
-                        `C ${(-hw * 0.98).toFixed(1)},${(-L * 0.72).toFixed(1)} ${(-hw * 0.62 + curl * 0.4).toFixed(1)},${(-L * 0.88).toFixed(1)} ${(-hw * 0.30 + curl * 0.7).toFixed(1)},${(-L * 0.96).toFixed(1)}`,
-                    fill: "none",
-                    stroke: "rgba(255,240,250,0.30)",
-                    "stroke-width": "1.1",
-                    "stroke-linecap": "round"
+                    d: edgeHighlightPath(L, hw, curl),
+                    fill: "none", stroke: "rgba(255,245,250,0.4)",
+                    "stroke-width": "0.8", "stroke-linecap": "round"
                 }));
 
+                // Dewdrop
+                if (opts.dewdrop) {
+                    const dx = -hw * 0.32;
+                    const dy = -L * 0.58;
+                    wob.appendChild(el("ellipse", {
+                        cx: dx.toFixed(1), cy: dy.toFixed(1),
+                        rx: (L * 0.018).toFixed(2), ry: (L * 0.013).toFixed(2),
+                        fill: "rgba(255,255,255,0.50)"
+                    }));
+                    wob.appendChild(el("ellipse", {
+                        cx: (dx - L * 0.005).toFixed(1),
+                        cy: (dy - L * 0.005).toFixed(1),
+                        rx: (L * 0.006).toFixed(2), ry: (L * 0.0045).toFixed(2),
+                        fill: "rgba(255,255,255,0.92)"
+                    }));
+                }
+
+                // Edge stroke
                 wob.appendChild(el("path", {
                     d, fill: "none",
-                    stroke: pal.edge,
-                    "stroke-width": "0.85",
-                    opacity: "0.85"
+                    stroke: pal.edge, "stroke-width": "0.6",
+                    opacity: isOuter ? 0.50 : 0.70
                 }));
 
                 return outer;
             }
 
             /* ==========================================================
-               5. LEAVES + HELPERS
+               5. STAMENS — prominent, realistic
+               ========================================================== */
+            function buildStamens(r, palIdx, rnd) {
+                const g = el("g");
+                const pal = PALETTES[palIdx];
+
+                // 6 filaments with anthers
+                const filamentData = [];
+                for (let i = 0; i < 6; i++) {
+                    const ang = (i * 60 + 15 + (rnd() - 0.5) * 20) * Math.PI / 180;
+                    const len = r * (0.55 + rnd() * 0.12);
+                    const bendX = (rnd() - 0.5) * r * 0.15;
+                    const bendY = (rnd() - 0.5) * r * 0.08;
+
+                    const tipX = Math.sin(ang) * len;
+                    const tipY = -Math.cos(ang) * len;
+                    const ctrlX = Math.sin(ang) * len * 0.5 + bendX;
+                    const ctrlY = -Math.cos(ang) * len * 0.5 + bendY;
+
+                    filamentData.push({ tipX, tipY, ctrlX, ctrlY });
+                }
+
+                // Draw filaments
+                filamentData.forEach(f => {
+                    g.appendChild(el("path", {
+                        d: `M 0,0 Q ${f.ctrlX.toFixed(1)} ${f.ctrlY.toFixed(1)} ${f.tipX.toFixed(1)} ${f.tipY.toFixed(1)}`,
+                        fill: "none", stroke: pal.filament,
+                        "stroke-width": (r * 0.016).toFixed(2),
+                        "stroke-linecap": "round"
+                    }));
+                });
+
+                // Draw anthers
+                filamentData.forEach(f => {
+                    const dx = f.tipX - f.ctrlX;
+                    const dy = f.tipY - f.ctrlY;
+                    const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+
+                    const ag = el("g", {
+                        transform: `translate(${f.tipX.toFixed(1)} ${f.tipY.toFixed(1)}) rotate(${angle.toFixed(1)})`
+                    });
+
+                    const aw = r * 0.07;
+                    const ah = r * 0.025;
+                    const sep = r * 0.02;
+
+                    // Glow
+                    ag.appendChild(el("ellipse", {
+                        cx: 0, cy: 0, rx: aw * 2, ry: ah * 3,
+                        fill: pal.anther[0], opacity: 0.15
+                    }));
+
+                    // Two lobes
+                    ag.appendChild(el("ellipse", {
+                        cx: 0, cy: -sep, rx: aw, ry: ah,
+                        fill: `url(#anther${palIdx})`
+                    }));
+                    ag.appendChild(el("ellipse", {
+                        cx: 0, cy: sep, rx: aw, ry: ah,
+                        fill: `url(#anther${palIdx})`
+                    }));
+
+                    // Pollen specks
+                    let pd = "";
+                    for (let k = 0; k < 10; k++) {
+                        const cx = (rnd() * 2 - 1) * aw * 1.5;
+                        const cy = (rnd() * 2 - 1) * (sep + ah) * 1.2;
+                        const pr = r * 0.004 + rnd() * r * 0.005;
+                        pd += `M ${(cx - pr).toFixed(2)} ${cy.toFixed(2)} a ${pr.toFixed(2)} ${pr.toFixed(2)} 0 1 0 ${(pr * 2).toFixed(2)} 0 a ${pr.toFixed(2)} ${pr.toFixed(2)} 0 1 0 ${(-pr * 2).toFixed(2)} 0 `;
+                    }
+                    ag.appendChild(el("path", { d: pd, fill: "#8a3a10", opacity: 0.6 }));
+
+                    // Highlight
+                    ag.appendChild(el("ellipse", {
+                        cx: -aw * 0.3, cy: -sep - ah * 0.2,
+                        rx: aw * 0.25, ry: ah * 0.3,
+                        fill: "rgba(255,255,255,0.5)"
+                    }));
+
+                    g.appendChild(ag);
+                });
+
+                // Pistil (longer)
+                const pistilLen = r * 0.95;
+                g.appendChild(el("path", {
+                    d: `M 0,0 Q ${r * 0.05} ${-pistilLen * 0.5} ${r * 0.02} ${-pistilLen}`,
+                    fill: "none", stroke: "#d8e0a8",
+                    "stroke-width": (r * 0.018).toFixed(2),
+                    "stroke-linecap": "round"
+                }));
+
+                // Stigma (3-lobed)
+                const sg = el("g", { transform: `translate(${(r * 0.02).toFixed(1)} ${(-pistilLen).toFixed(1)})` });
+                for (let i = 0; i < 3; i++) {
+                    const a = i * 120;
+                    const rad = a * Math.PI / 180;
+                    const cx = Math.cos(rad) * r * 0.03;
+                    const cy = Math.sin(rad) * r * 0.03;
+                    sg.appendChild(el("ellipse", {
+                        cx: cx.toFixed(2), cy: cy.toFixed(2),
+                        rx: (r * 0.035).toFixed(2), ry: (r * 0.02).toFixed(2),
+                        fill: "#c8d49a",
+                        transform: `rotate(${a} ${cx.toFixed(2)} ${cy.toFixed(2)})`
+                    }));
+                }
+                sg.appendChild(el("circle", { cx: 0, cy: 0, r: (r * 0.018).toFixed(2), fill: "#e8f0c0" }));
+                g.appendChild(sg);
+
+                return g;
+            }
+
+            /* ==========================================================
+               6. BUILD LILY HEAD — proper 6-petal structure
+               ========================================================== */
+            function buildLilyHead(x, y, r, baseRot, palIdx, seed) {
+                const rnd = mulberry32(seed);
+                const pal = PALETTES[palIdx];
+
+                const root = el("g", { transform: `translate(${x} ${y})` });
+
+                // Shadow behind flower
+                root.appendChild(el("ellipse", {
+                    cx: 0, cy: r * 0.12, rx: r * 1.05, ry: r * 1.05,
+                    fill: "url(#headShadow)"
+                }));
+
+                // Soft glow
+                root.appendChild(el("circle", {
+                    cx: 0, cy: 0, r: r * 1.4,
+                    fill: `url(#flowerGlow${palIdx})`
+                }));
+
+                const bloom = el("g", { transform: `rotate(${baseRot})` });
+                root.appendChild(bloom);
+
+                // 3 outer petals (sepals) — slightly narrower, behind
+                [0, 120, 240].forEach((a, i) => {
+                    const jitter = (rnd() - 0.5) * 5;
+                    const curl = (rnd() - 0.5) * r * 0.10;
+                    bloom.appendChild(buildPetal(r * 0.92, a + jitter, pal, palIdx, {
+                        seed: seed + i * 19,
+                        width: 0.40,
+                        curl,
+                        isOuter: true,
+                        spots: false,
+                        dewdrop: rnd() > 0.6
+                    }));
+                });
+
+                // Throat
+                bloom.appendChild(el("ellipse", {
+                    cx: 0, cy: 0, rx: r * 0.30, ry: r * 0.30,
+                    fill: `url(#throat${palIdx})`, opacity: 0.75
+                }));
+
+                // 3 inner petals (tepals) — slightly wider, in front
+                [60, 180, 300].forEach((a, i) => {
+                    const jitter = (rnd() - 0.5) * 5;
+                    const curl = (rnd() - 0.5) * r * 0.12;
+                    bloom.appendChild(buildPetal(r * 0.98, a + jitter, pal, palIdx, {
+                        seed: seed + i * 37 + 500,
+                        width: 0.44,
+                        curl,
+                        isOuter: false,
+                        spots: !!pal.speck && rnd() > 0.4,
+                        dewdrop: rnd() > 0.5
+                    }));
+                });
+
+                // Center
+                bloom.appendChild(el("circle", {
+                    cx: 0, cy: 0, r: r * 0.08,
+                    fill: pal.throatDeep, opacity: 0.9
+                }));
+
+                // Stamens
+                bloom.appendChild(buildStamens(r, palIdx, rnd));
+
+                return root;
+            }
+
+            /* ==========================================================
+               7. BUD
+               ========================================================== */
+            function buildBud(x, y, r, rot, seed) {
+                const rnd = mulberry32(seed);
+                const g = el("g", { transform: `translate(${x} ${y}) rotate(${rot})` });
+                const L = r * 2.25, Wd = r * 0.58;
+
+                const d = `M 0,0 ` +
+                    `C ${(-Wd).toFixed(2)},${(-L * 0.24).toFixed(2)} ${(-Wd * 0.96).toFixed(2)},${(-L * 0.72).toFixed(2)} ${(-Wd * 0.22).toFixed(2)},${(-L * 0.95).toFixed(2)} ` +
+                    `C ${(-Wd * 0.09).toFixed(2)},${(-L * 1.00).toFixed(2)} ${(Wd * 0.09).toFixed(2)},${(-L * 1.00).toFixed(2)} ${(Wd * 0.22).toFixed(2)},${(-L * 0.95).toFixed(2)} ` +
+                    `C ${(Wd * 0.96).toFixed(2)},${(-L * 0.72).toFixed(2)} ${(Wd).toFixed(2)},${(-L * 0.24).toFixed(2)} 0,0`;
+
+                g.appendChild(el("path", {
+                    d, fill: "url(#leafGrad)",
+                    stroke: "rgba(18,48,28,0.35)", "stroke-width": "0.7"
+                }));
+
+                g.appendChild(el("path", {
+                    d: `M 0,0 C ${(-Wd * 0.34).toFixed(2)},${(-L * 0.40).toFixed(2)} ${(-Wd * 0.24).toFixed(2)},${(-L * 0.76).toFixed(2)} 0,${(-L * 0.96).toFixed(2)} ` +
+                        `C ${(Wd * 0.24).toFixed(2)},${(-L * 0.76).toFixed(2)} ${(Wd * 0.34).toFixed(2)},${(-L * 0.40).toFixed(2)} 0,0`,
+                    fill: "#fdf6ef", opacity: "0.92"
+                }));
+
+                g.appendChild(el("path", {
+                    d: `M ${(-Wd * 0.12).toFixed(2)},${(-L * 0.10).toFixed(2)} C ${(-Wd * 0.14).toFixed(2)},${(-L * 0.46).toFixed(2)} ${(-Wd * 0.08).toFixed(2)},${(-L * 0.76).toFixed(2)} 0,${(-L * 0.93).toFixed(2)}`,
+                    fill: "none", stroke: "rgba(255,255,255,0.55)", "stroke-width": "1.6"
+                }));
+
+                g.appendChild(el("ellipse", {
+                    cx: 0, cy: -L * 0.945, rx: Wd * 0.17, ry: L * 0.030,
+                    fill: "#fff0f4", opacity: "0.92"
+                }));
+
+                g.appendChild(el("ellipse", {
+                    cx: 0, cy: -L * 0.90, rx: Wd * 0.13, ry: L * 0.045,
+                    fill: "#f6b8cd", opacity: "0.55"
+                }));
+
+                return g;
+            }
+
+            /* ==========================================================
+               8. LEAVES
                ========================================================== */
             function leafPath(L, Wd) {
                 return `M 0,0 ` +
@@ -1200,205 +2238,6 @@
             }
 
             /* ==========================================================
-               6. STAMENS
-               ========================================================== */
-            function buildStamens(r, palIdx, rnd) {
-                const g = el("g");
-                const pal = PALETTES[palIdx];
-
-                let fD = "";
-                const tips = [];
-                for (let i = 0; i < 6; i++) {
-                    const ang = i * 60 + (rnd() - 0.5) * 20;
-                    const rad = (ang * Math.PI) / 180;
-                    const len = r * (0.56 + rnd() * 0.16);
-                    const bend = (rnd() - 0.5) * r * 0.16;
-
-                    const tipX = Math.sin(rad) * len;
-                    const tipY = -Math.cos(rad) * len;
-                    const ctrlX = Math.sin(rad) * len * 0.42 + Math.cos(rad) * bend;
-                    const ctrlY = -Math.cos(rad) * len * 0.42 + Math.sin(rad) * bend;
-
-                    fD += `M 0,0 Q ${ctrlX.toFixed(2)} ${ctrlY.toFixed(2)} ${tipX.toFixed(2)} ${tipY.toFixed(2)} `;
-                    tips.push({ x: tipX, y: tipY, ctrlX, ctrlY });
-                }
-
-                g.appendChild(el("path", {
-                    d: fD, fill: "none",
-                    stroke: pal.filament,
-                    "stroke-width": (r * 0.021).toFixed(2),
-                    "stroke-linecap": "round", opacity: "0.96"
-                }));
-
-                tips.forEach((tip) => {
-                    const dx = tip.x - tip.ctrlX;
-                    const dy = tip.y - tip.ctrlY;
-                    const a = (Math.atan2(dy, dx) * 180) / Math.PI;
-
-                    const ag = el("g", {
-                        transform: `translate(${tip.x.toFixed(2)} ${tip.y.toFixed(2)}) rotate(${a.toFixed(1)})`
-                    });
-
-                    const aw = r * 0.088, ah = r * 0.030, sep = r * 0.021;
-
-                    ag.appendChild(el("ellipse", { cx: 0, cy: -sep, rx: aw, ry: ah, fill: `url(#anther${palIdx})` }));
-                    ag.appendChild(el("ellipse", { cx: 0, cy: sep, rx: aw, ry: ah, fill: `url(#anther${palIdx})` }));
-
-                    let pd = "";
-                    for (let k = 0; k < 6; k++) {
-                        const cx = (rnd() * 2 - 1) * aw * 1.3;
-                        const cy = (rnd() * 2 - 1) * ah * 2.2;
-                        const pr = r * 0.0055 + rnd() * r * 0.006;
-                        pd += `M ${(cx - pr).toFixed(2)} ${cy.toFixed(2)} a ${pr.toFixed(2)} ${pr.toFixed(2)} 0 1 0 ${(pr * 2).toFixed(2)} 0 a ${pr.toFixed(2)} ${pr.toFixed(2)} 0 1 0 ${(-pr * 2).toFixed(2)} 0 `;
-                    }
-                    ag.appendChild(el("path", { d: pd, fill: "#8a3a10", opacity: "0.6" }));
-
-                    g.appendChild(ag);
-                });
-
-                const plen = r * 0.90;
-                g.appendChild(el("path", {
-                    d: `M 0,0 C ${(r * 0.018).toFixed(2)},${(-plen * 0.34).toFixed(2)} ${(-r * 0.028).toFixed(2)},${(-plen * 0.68).toFixed(2)} ${(r * 0.008).toFixed(2)},${(-plen).toFixed(2)}`,
-                    fill: "none", stroke: "#eae3bf",
-                    "stroke-width": (r * 0.020).toFixed(2), "stroke-linecap": "round"
-                }));
-
-                const sg = el("g", { transform: `translate(${(r * 0.008).toFixed(2)} ${(-plen).toFixed(2)})` });
-                for (let i = 0; i < 3; i++) {
-                    const a = i * 120;
-                    const rad = (a * Math.PI) / 180;
-                    const cx = Math.cos(rad) * r * 0.030;
-                    const cy = Math.sin(rad) * r * 0.030;
-                    sg.appendChild(el("ellipse", {
-                        cx: cx.toFixed(2), cy: cy.toFixed(2),
-                        rx: (r * 0.030).toFixed(2), ry: (r * 0.019).toFixed(2),
-                        fill: "#d6cb98",
-                        transform: `rotate(${a} ${cx.toFixed(2)} ${cy.toFixed(2)})`
-                    }));
-                }
-                sg.appendChild(el("circle", { cx: 0, cy: 0, r: (r * 0.020).toFixed(2), fill: "#f2ecc8" }));
-                g.appendChild(sg);
-
-                return g;
-            }
-
-            /* ==========================================================
-               7. LILY HEAD
-               ========================================================== */
-            function buildLilyHead(x, y, r, baseRot, palIdx, seed) {
-                const rnd = mulberry32(seed);
-                const pal = PALETTES[palIdx];
-
-                const headWrap = el("g");
-
-                headWrap.appendChild(el("ellipse", {
-                    cx: 0, cy: r * 0.10, rx: r * 1.16, ry: r * 1.12,
-                    fill: "url(#headShadow)"
-                }));
-
-                const bloomG = el("g");
-                headWrap.appendChild(bloomG);
-
-                bloomG.appendChild(el("ellipse", {
-                    cx: 0, cy: r * 0.02, rx: r * 0.19, ry: r * 0.14,
-                    fill: "#2f6b3f", opacity: "0.95"
-                }));
-
-                for (let i = 0; i < 3; i++) {
-                    const a = i * 120 + 30;
-                    bloomG.appendChild(el("path", {
-                        d: `M 0,0 C ${(-r * 0.13).toFixed(2)},${(-r * 0.20).toFixed(2)} ${(-r * 0.10).toFixed(2)},${(-r * 0.46).toFixed(2)} 0,${(-r * 0.52).toFixed(2)} ` +
-                            `C ${(r * 0.10).toFixed(2)},${(-r * 0.46).toFixed(2)} ${(r * 0.13).toFixed(2)},${(-r * 0.20).toFixed(2)} 0,0`,
-                        fill: "url(#leafGrad)", opacity: "0.9",
-                        transform: `rotate(${a})`
-                    }));
-                }
-
-                [0, 120, 240].forEach((a) => {
-                    const jitter = (rnd() - 0.5) * 10;
-                    const angle = a + jitter + 6;
-                    const p = buildPetal(r * 0.93, angle, pal, palIdx, {
-                        seed: seed + Math.floor(rnd() * 1000),
-                        aspect: 0.195,
-                        curl: (rnd() - 0.5) * r * 0.16,
-                        freckles: false
-                    });
-                    bloomG.appendChild(p);
-                });
-
-                bloomG.appendChild(el("circle", {
-                    cx: 0, cy: 0, r: r * 0.60,
-                    fill: `url(#throat${palIdx})`
-                }));
-
-                [60, 180, 300].forEach((a) => {
-                    const jitter = (rnd() - 0.5) * 10;
-                    const angle = a + jitter - 3;
-                    const p = buildPetal(r * 0.99, angle, pal, palIdx, {
-                        seed: seed + Math.floor(rnd() * 1000) + 500,
-                        aspect: 0.205,
-                        curl: (rnd() - 0.5) * r * 0.18,
-                        freckles: true
-                    });
-                    bloomG.appendChild(p);
-                });
-
-                bloomG.appendChild(el("circle", {
-                    cx: 0, cy: 0, r: r * 0.155,
-                    fill: `url(#throat${palIdx})`, opacity: "0.96"
-                }));
-
-                bloomG.appendChild(buildStamens(r, palIdx, rnd));
-
-                const posG = el("g", { transform: `translate(${x} ${y})` });
-                posG.appendChild(headWrap);
-
-                return { root: posG, headWrap, bloomG };
-            }
-
-            /* ==========================================================
-               8. BUD
-               ========================================================== */
-            function buildBud(x, y, r, rot, seed) {
-                const rnd = mulberry32(seed);
-                const g = el("g", { transform: `translate(${x} ${y}) rotate(${rot})` });
-                const L = r * 2.25, Wd = r * 0.58;
-
-                const d = `M 0,0 ` +
-                    `C ${(-Wd).toFixed(2)},${(-L * 0.24).toFixed(2)} ${(-Wd * 0.96).toFixed(2)},${(-L * 0.72).toFixed(2)} ${(-Wd * 0.22).toFixed(2)},${(-L * 0.95).toFixed(2)} ` +
-                    `C ${(-Wd * 0.09).toFixed(2)},${(-L * 1.00).toFixed(2)} ${(Wd * 0.09).toFixed(2)},${(-L * 1.00).toFixed(2)} ${(Wd * 0.22).toFixed(2)},${(-L * 0.95).toFixed(2)} ` +
-                    `C ${(Wd * 0.96).toFixed(2)},${(-L * 0.72).toFixed(2)} ${(Wd).toFixed(2)},${(-L * 0.24).toFixed(2)} 0,0`;
-
-                g.appendChild(el("path", {
-                    d, fill: "url(#leafGrad)",
-                    stroke: "rgba(18,48,28,0.35)", "stroke-width": "0.7"
-                }));
-
-                g.appendChild(el("path", {
-                    d: `M 0,0 C ${(-Wd * 0.34).toFixed(2)},${(-L * 0.40).toFixed(2)} ${(-Wd * 0.24).toFixed(2)},${(-L * 0.76).toFixed(2)} 0,${(-L * 0.96).toFixed(2)} ` +
-                        `C ${(Wd * 0.24).toFixed(2)},${(-L * 0.76).toFixed(2)} ${(Wd * 0.34).toFixed(2)},${(-L * 0.40).toFixed(2)} 0,0`,
-                    fill: "#fdf6ef", opacity: "0.92"
-                }));
-
-                g.appendChild(el("path", {
-                    d: `M ${(-Wd * 0.12).toFixed(2)},${(-L * 0.10).toFixed(2)} C ${(-Wd * 0.14).toFixed(2)},${(-L * 0.46).toFixed(2)} ${(-Wd * 0.08).toFixed(2)},${(-L * 0.76).toFixed(2)} 0,${(-L * 0.93).toFixed(2)}`,
-                    fill: "none", stroke: "rgba(255,255,255,0.55)", "stroke-width": "1.6"
-                }));
-
-                g.appendChild(el("ellipse", {
-                    cx: 0, cy: -L * 0.945, rx: Wd * 0.17, ry: L * 0.030,
-                    fill: "#fff0f4", opacity: "0.92"
-                }));
-
-                g.appendChild(el("ellipse", {
-                    cx: 0, cy: -L * 0.90, rx: Wd * 0.13, ry: L * 0.045,
-                    fill: "#f6b8cd", opacity: "0.55"
-                }));
-
-                return g;
-            }
-
-            /* ==========================================================
                9. LAYERS
                ========================================================== */
             const bgLayer = el("g");
@@ -1419,32 +2258,32 @@
             bgLayer.appendChild(flash);
 
             /* ==========================================================
-               10. FLOWER + BUD DATA
+               10. FLOWER + BUD DATA — fewer, larger, more detailed
                ========================================================== */
             const FLOWERS = [
-                { x: 450, y: 168, r: 80, pal: 0, rot: 0 },
-                { x: 318, y: 208, r: 72, pal: 2, rot: -12 },
-                { x: 582, y: 204, r: 74, pal: 1, rot: 12 },
-                { x: 238, y: 292, r: 64, pal: 1, rot: -24 },
-                { x: 368, y: 282, r: 76, pal: 3, rot: 7 },
-                { x: 532, y: 278, r: 78, pal: 2, rot: -7 },
-                { x: 662, y: 288, r: 66, pal: 0, rot: 22 },
-                { x: 300, y: 382, r: 70, pal: 2, rot: -16 },
-                { x: 450, y: 356, r: 80, pal: 1, rot: 1 },
-                { x: 600, y: 378, r: 72, pal: 0, rot: 15 },
-                { x: 372, y: 462, r: 62, pal: 0, rot: -8 },
-                { x: 528, y: 458, r: 64, pal: 3, rot: 8 },
-                { x: 450, y: 500, r: 58, pal: 2, rot: 0 },
-                { x: 176, y: 402, r: 52, pal: 3, rot: -32 },
-                { x: 724, y: 398, r: 54, pal: 1, rot: 30 }
+                { x: 450, y: 168, r: 84, pal: 0, rot: 0 },
+                { x: 318, y: 208, r: 76, pal: 2, rot: -12 },
+                { x: 582, y: 204, r: 78, pal: 1, rot: 12 },
+                { x: 238, y: 292, r: 68, pal: 1, rot: -24 },
+                { x: 368, y: 282, r: 80, pal: 3, rot: 7 },
+                { x: 532, y: 278, r: 82, pal: 2, rot: -7 },
+                { x: 662, y: 288, r: 70, pal: 0, rot: 22 },
+                { x: 300, y: 382, r: 74, pal: 2, rot: -16 },
+                { x: 450, y: 356, r: 84, pal: 1, rot: 1 },
+                { x: 600, y: 378, r: 76, pal: 0, rot: 15 },
+                { x: 372, y: 462, r: 66, pal: 0, rot: -8 },
+                { x: 528, y: 458, r: 68, pal: 3, rot: 8 },
+                { x: 450, y: 500, r: 62, pal: 2, rot: 0 },
+                { x: 176, y: 402, r: 56, pal: 3, rot: -32 },
+                { x: 724, y: 398, r: 58, pal: 1, rot: 30 }
             ];
 
             const BUDS = [
-                { x: 150, y: 300, r: 34, rot: -36 },
-                { x: 752, y: 296, r: 34, rot: 38 },
-                { x: 450, y: 96, r: 32, rot: 0 },
-                { x: 250, y: 148, r: 28, rot: -20 },
-                { x: 650, y: 144, r: 28, rot: 22 }
+                { x: 150, y: 300, r: 36, rot: -36 },
+                { x: 752, y: 296, r: 36, rot: 38 },
+                { x: 450, y: 96, r: 34, rot: 0 },
+                { x: 250, y: 148, r: 30, rot: -20 },
+                { x: 650, y: 144, r: 30, rot: 22 }
             ];
 
             const flowers = [];
@@ -1486,14 +2325,14 @@
                 }
 
                 const head = buildLilyHead(x, y, r, rot, pal, seed);
-                outer.appendChild(head.root);
+                outer.appendChild(head);
 
                 swayLayer.appendChild(outer);
 
                 const pr = mulberry32(seed + 555);
 
                 flowers.push({
-                    outer, head, x, y, r, rot,
+                    outer, x, y, r, rot,
                     angle: 0, vel: 0,
                     headAngle: 0, headVel: 0,
                     phase: pr() * Math.PI * 2,
@@ -1541,7 +2380,7 @@
                 const pr = mulberry32(seed + 77);
 
                 flowers.push({
-                    outer, head: null, x, y, r, rot,
+                    outer, x, y, r, rot,
                     angle: 0, vel: 0,
                     headAngle: 0, headVel: 0,
                     phase: pr() * Math.PI * 2,
@@ -1611,6 +2450,7 @@
                     }));
                 }
 
+                // Ribbon bow
                 const rib = el("g");
 
                 rib.appendChild(el("path", {
@@ -1630,6 +2470,7 @@
                     fill: "none", stroke: "rgba(255,255,255,0.24)", "stroke-width": "2"
                 }));
 
+                // Bow loops
                 rib.appendChild(el("path", {
                     d: "M 450 640 C 372 570 284 606 312 670 C 336 720 410 686 450 654 Z",
                     fill: "url(#ribbonGrad)"
@@ -1671,6 +2512,7 @@
 
                 g.appendChild(rib);
 
+                // Glints
                 [[322, 690, 1.0], [566, 756, 1.15], [430, 826, 0.9], [498, 622, 0.8], [268, 560, 0.7]]
                     .forEach(([x, y, s], i) => {
                         const wrap = el("g", { transform: `translate(${x} ${y})` });
@@ -2001,233 +2843,256 @@
                16. CLICK SHINE
                ========================================================== */
             let glow = 0, pulse = 0;
-            const wave = { t0: -10, dur: 1.15, maxDist: 700, ox: 450, oy: 340, active: false };
             const shockRings = [];
 
             function triggerShine(clientX, clientY) {
                 const sp = toSvg(clientX, clientY);
-
                 glow = 1;
                 pulse = 1;
-
-                wave.t0 = performance.now() / 1000;
-                wave.ox = sp.x;
-                wave.oy = sp.y;
-                wave.active = true;
-
-                for (const f of flowers) {
-                    const dx = f.x - sp.x;
-                    const dir = dx >= 0 ? 1 : -1;
-                    const falloff = clamp(1 - Math.abs(dx) / 520, 0, 1);
-                    f.vel += dir * 0.075 * (0.4 + falloff);
-                    f.headVel += dir * 0.10 * (0.4 + falloff);
+                for (let i = 0; i < 3; i++) {
+                    shockRings.push({
+                        x: sp.x, y: sp.y,
+                        r: 0, maxR: 260 + i * 80,
+                        life: 1, decay: 0.018 + i * 0.004,
+                        delay: i * 0.08
+                    });
                 }
-
-                document.querySelectorAll(".sheen").forEach((sheen) => {
-                    if (sheen.animate) {
-                        sheen.animate(
-                            [{ opacity: 0.6 }, { opacity: 1, offset: 0.25 }, { opacity: 0.6 }],
-                            { duration: 1200, easing: "cubic-bezier(.2,.7,.2,1)" }
-                        );
-                    }
-                });
-
-                const ring = el("circle", {
-                    cx: sp.x, cy: sp.y, r: 4,
-                    fill: "none",
-                    stroke: "rgba(255,220,240,0.85)",
-                    "stroke-width": "5"
-                });
-                fxLayer.appendChild(ring);
-                shockRings.push({ node: ring, t: 0, dur: 1.2, maxR: 340 });
-
                 burstAt(clientX, clientY);
             }
 
-            stage.addEventListener("pointerdown", (e) => {
-                e.preventDefault();
+            stage.addEventListener("click", (e) => {
+                if (e.target.closest && e.target.closest("#sealBtn")) return;
                 triggerShine(e.clientX, e.clientY);
             });
-
             stage.addEventListener("keydown", (e) => {
                 if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
                     const r = stage.getBoundingClientRect();
-                    triggerShine(r.left + r.width / 2, r.top + r.height * 0.3);
+                    triggerShine(r.left + r.width / 2, r.top + r.height / 2);
                 }
             });
 
             /* ==========================================================
-               17. MAIN LOOP
+               17. UPDATE FLOWERS (sway + bloom)
                ========================================================== */
-            let last = performance.now();
-            let started = 0;
-            let introBurstDone = false;
+            let bloomT = 0;
 
-            let lastGust = 0, gustStart = -10, gustStrength = 0;
-            let nextGustDelay = 4 + Math.random() * 4;
-
-            function tick(now) {
-                let dt = (now - last) / 1000;
-                last = now;
-                if (!isFinite(dt) || dt <= 0) dt = 1 / 60;
-                dt = Math.min(dt, 1 / 30);
-
-                const t = now / 1000;
-                if (!started) started = t;
-
-                glow *= Math.exp(-5.2 * dt);
-                pulse *= Math.exp(-3.4 * dt);
-
-                pointer.vx = pointer.vx * 0.82 + (pointer.x - pointer.px) * 0.18;
-                pointer.vy = pointer.vy * 0.82 + (pointer.y - pointer.py) * 0.18;
-                const speed = Math.min(38, Math.hypot(pointer.vx, pointer.vy));
-
-                const pSvg = toSvg(pointer.x, pointer.y);
-                const pnx = pSvg.x / W;
-                const pny = pSvg.y / H;
-
-                const parX = (pnx - 0.5) * -12;
-                const parY = (pny - 0.5) * -8;
-                stage.style.transform = `translate3d(${parX.toFixed(2)}px, ${parY.toFixed(2)}px, 0)`;
-
-                if (t - lastGust > nextGustDelay && !reduceMotion) {
-                    lastGust = t;
-                    gustStart = t;
-                    gustStrength = 0.8 + Math.random() * 0.6;
-                    nextGustDelay = 5 + Math.random() * 5;
+            function updateFlowers(dt, time) {
+                // Bloom progress
+                if (bloomT < 1) {
+                    bloomT = Math.min(1, bloomT + dt * 0.55);
                 }
-                const gustAge = t - gustStart;
-                const gustEnv = gustAge >= 0 && gustAge < 2.2
-                    ? Math.sin((gustAge / 2.2) * Math.PI) * gustStrength
-                    : 0;
-
-                let waveProgress = -1;
-                if (wave.active) {
-                    waveProgress = (t - wave.t0) / wave.dur;
-                    if (waveProgress >= 1) { wave.active = false; waveProgress = -1; }
-                }
-                const waveFront = waveProgress >= 0 ? waveProgress * wave.maxDist : -1;
 
                 for (const f of flowers) {
-                    const windTarget =
-                        Math.sin(t * f.freq + f.phase) * 0.0145 +
-                        Math.sin(t * f.freq * 2.6 + f.phase * 1.9) * 0.0042 +
-                        gustEnv * Math.sin(t * 2.2 + f.phase) * 0.018;
-
-                    if (pointerInside && speed > 1.4) {
-                        const dx = f.x / W - pnx;
-                        const dy = f.y / H - pny;
-                        const d2 = dx * dx + dy * dy;
-                        if (d2 < 0.050) {
-                            const falloff = 1 - Math.sqrt(d2) / 0.224;
-                            f.vel += pointer.vx * 0.0000105 * falloff * falloff;
-                        }
-                    }
-
-                    f.vel += (-f.k * (f.angle - windTarget) - f.c * f.vel) * dt;
+                    if (f.isBud) continue;
+                    // Sway
+                    const target = Math.sin(time * f.freq + f.phase) * 0.022;
+                    const accel = (target - f.angle) * f.k - f.vel * f.c;
+                    f.vel += accel * dt;
                     f.angle += f.vel * dt;
-
-                    const headTarget = -f.angle * 0.60 - f.vel * 0.15;
-                    f.headVel += (-26 * (f.headAngle - headTarget) - 4.6 * f.headVel) * dt;
-                    f.headAngle += f.headVel * dt;
-
-                    f.outer.setAttribute(
-                        "transform",
-                        `rotate(${(f.angle * 180 / Math.PI).toFixed(3)} ${B.x} ${B.y})`
-                    );
-
-                    if (f.head) {
-                        f.head.headWrap.setAttribute(
-                            "transform",
-                            `rotate(${(f.headAngle * 180 / Math.PI).toFixed(3)} 0 0)`
-                        );
-
-                        const bt = clamp((t - started - f.bloomStart) / 1.85, 0, 1);
-                        const be = easeOutBack(bt);
-                        const baseScale = 0.04 + 0.96 * be;
-                        const breathe = 1 + Math.sin(t * 0.82 + f.phase) * 0.0075;
-                        const pulseScale = 1 + pulse * 0.055 * Math.sin(t * 9 + f.phase);
-                        const sc = baseScale * breathe * pulseScale;
-                        const rotExtra = f.rot * (1 - be) * 1.4;
-
-                        f.head.bloomG.setAttribute(
-                            "transform",
-                            `rotate(${rotExtra.toFixed(2)}) scale(${sc.toFixed(4)})`
-                        );
-                    }
+                    f.outer.setAttribute("transform", `rotate(${f.angle.toFixed(3)} ${f.x} ${f.y})`);
                 }
 
-                flash.setAttribute("opacity", Math.max(glow * 0.7, 0).toFixed(3));
-                flash.setAttribute("r", (380 + glow * 60).toFixed(1));
-
-                for (let i = shockRings.length - 1; i >= 0; i--) {
-                    const s = shockRings[i];
-                    s.t += dt;
-                    const p = Math.min(s.t / s.dur, 1);
-                    const eased = 1 - Math.pow(1 - p, 3);
-                    s.node.setAttribute("r", (4 + eased * s.maxR).toFixed(1));
-                    s.node.setAttribute("stroke-width", (5 * (1 - eased) + 0.3).toFixed(2));
-                    s.node.setAttribute("opacity", (1 - eased).toFixed(3));
-                    if (p >= 1) {
-                        s.node.remove();
-                        shockRings.splice(i, 1);
-                    }
+                // Pulse on click
+                if (pulse > 0) {
+                    pulse = Math.max(0, pulse - dt * 1.8);
                 }
 
-                if (!introBurstDone && t - started > 1.1) {
-                    introBurstDone = true;
-                    const r = svg.getBoundingClientRect();
-                    for (let i = 0; i < 22; i++) {
-                        spawnSpark(
-                            r.left + r.width * (0.30 + Math.random() * 0.40),
-                            r.top + r.height * (0.10 + Math.random() * 0.30),
-                            false
-                        );
-                    }
+                // Flash
+                if (glow > 0) {
+                    glow = Math.max(0, glow - dt * 1.5);
+                    flash.setAttribute("opacity", (glow * 0.85).toFixed(3));
+                } else {
+                    flash.setAttribute("opacity", "0");
                 }
-
-                drawFX(dt, t);
-                requestAnimationFrame(tick);
             }
 
             /* ==========================================================
-               18. LETTER — simple, elegant reveal
-               (text content is NOT split, duplicated, or modified)
+               18. INTRO
                ========================================================== */
-            (function setupLetter() {
-                const items = document.querySelectorAll(".reveal");
+            const intro = document.getElementById("intro");
+            const sealBtn = document.getElementById("sealBtn");
+            const musicBtn = document.getElementById("musicBtn");
+            let introOpened = false;
 
-                if (!("IntersectionObserver" in window)) {
-                    items.forEach((n) => n.classList.add("in"));
-                    return;
-                }
+            function openIntro() {
+                if (introOpened) return;
+                introOpened = true;
+                intro.classList.add("open");
 
-                const io = new IntersectionObserver((entries) => {
-                    entries.forEach((entry) => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add("in");
-                            io.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
+                // Burst petals at seal location
+                const sealRect = sealBtn.getBoundingClientRect();
+                const cx = sealRect.left + sealRect.width / 2;
+                const cy = sealRect.top + sealRect.height / 2;
+                for (let i = 0; i < 30; i++) spawnPetal(cx + rand(-20, 20), cy + rand(-20, 20), true);
+                for (let i = 0; i < 40; i++) spawnSpark(cx + rand(-20, 20), cy + rand(-20, 20), true);
+                for (let i = 0; i < 8; i++) spawnHeart(cx + rand(-15, 15), cy + rand(-15, 15), true);
 
-                items.forEach((n, i) => {
-                    // gentle cascade for items entering together
-                    n.style.transitionDelay = (Math.min(i * 0.05, 0.4)) + "s";
-                    io.observe(n);
-                });
-            })();
+                setTimeout(() => {
+                    intro.classList.add("hide");
+                    document.body.classList.remove("locked");
+                    stage.classList.add("loaded");
+                    measureRect();
+                    musicBtn.classList.add("show");
+                }, 950);
+
+                // Start audio after user gesture
+                tryStartAudio();
+            }
+
+            intro.addEventListener("click", openIntro);
+            sealBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                openIntro();
+            });
+            intro.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") openIntro();
+            });
 
             /* ==========================================================
-               19. GO
+               19. AUDIO — gentle ambient (procedural)
                ========================================================== */
-            measureRect();
-            requestAnimationFrame((n) => {
-                last = n;
-                tick(n);
-                setTimeout(() => stage.classList.add("loaded"), 80);
+            let audioCtx = null, audioGain = null, audioOscs = null, audioOn = false;
+
+            function tryStartAudio() {
+                if (audioOn) return;
+                try {
+                    if (!audioCtx) {
+                        const AC = window.AudioContext || window.webkitAudioContext;
+                        if (!AC) return;
+                        audioCtx = new AC();
+                        audioGain = audioCtx.createGain();
+                        audioGain.gain.value = 0.035;
+                        audioGain.connect(audioCtx.destination);
+                        audioOscs = [];
+                        const freqs = [220, 277.18, 329.63, 440];
+                        freqs.forEach((f, i) => {
+                            const o = audioCtx.createOscillator();
+                            o.type = i === 0 ? "sine" : "triangle";
+                            o.frequency.value = f;
+                            const g = audioCtx.createGain();
+                            g.gain.value = 0.25;
+                            // Slow tremolo
+                            const lfo = audioCtx.createOscillator();
+                            lfo.frequency.value = 0.08 + i * 0.03;
+                            const lg = audioCtx.createGain();
+                            lg.gain.value = 0.10;
+                            lfo.connect(lg);
+                            lg.connect(g.gain);
+                            lfo.start();
+                            o.connect(g);
+                            g.connect(audioGain);
+                            o.start();
+                            audioOscs.push(o);
+                        });
+                        audioOn = true;
+                    } else if (audioCtx.state === "suspended") {
+                        audioCtx.resume();
+                        audioOn = true;
+                    }
+                } catch (err) { /* audio not available */ }
+            }
+
+            function toggleAudio() {
+                if (!audioCtx) { tryStartAudio(); return; }
+                if (audioOn) {
+                    audioCtx.suspend().then(() => { audioOn = false; });
+                } else {
+                    audioCtx.resume().then(() => { audioOn = true; });
+                }
+                musicBtn.classList.toggle("is-off", !audioOn);
+                musicBtn.setAttribute("aria-pressed", audioOn ? "true" : "false");
+            }
+
+            musicBtn.addEventListener("click", toggleAudio);
+
+            /* ==========================================================
+               20. REVEAL ON SCROLL
+               ========================================================== */
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("in");
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.10, rootMargin: "0px 0px -8% 0px" });
+
+            document.querySelectorAll(".reveal").forEach((n) => io.observe(n));
+
+            /* ==========================================================
+               21. BREATHE
+               ========================================================== */
+            const breatheOrb = document.getElementById("breatheOrb");
+            const breatheMsg = document.getElementById("breatheMsg");
+            let breatheInterval = null;
+            let breatheIndex = 0;
+            const breathePhrases = ["in…", "hold…", "out…", "rest…"];
+
+            breatheOrb.addEventListener("click", () => {
+                if (breatheInterval) {
+                    clearInterval(breatheInterval);
+                    breatheInterval = null;
+                    breatheMsg.classList.remove("show");
+                    return;
+                }
+                breatheMsg.classList.add("show");
+                breatheIndex = 0;
+                breatheMsg.textContent = breathePhrases[0];
+                breatheInterval = setInterval(() => {
+                    breatheIndex = (breatheIndex + 1) % breathePhrases.length;
+                    breatheMsg.textContent = breathePhrases[breatheIndex];
+                }, 2000);
             });
+
+            /* ==========================================================
+               22. FORGIVE
+               ========================================================== */
+            const forgiveYes = document.getElementById("forgiveYes");
+            const forgiveLater = document.getElementById("forgiveLater");
+            const forgiveResponse = document.getElementById("forgiveResponse");
+            const forgiveResponseText = document.getElementById("forgiveResponseText");
+
+            forgiveYes.addEventListener("click", () => {
+                forgiveYes.classList.add("chosen");
+                forgiveLater.classList.add("faded");
+                forgiveResponseText.innerHTML = "Thank you for giving me another chance, my love. I don't want to take it for granted. I'll do my best to show you through my actions how much you mean to me. I love you sooooo muchhh, my babyyy. ♡";
+                forgiveResponse.classList.add("show");
+                const r = forgiveYes.getBoundingClientRect();
+                for (let i = 0; i < 12; i++) spawnHeart(r.left + rand(-20, 20), r.top + rand(-10, 10), false);
+            });
+
+            forgiveLater.addEventListener("click", () => {
+                forgiveLater.classList.add("chosen");
+                forgiveYes.classList.add("faded");
+                forgiveResponseText.innerHTML = "Of course, babyyy. Take all the time you need — I'll be right here ♡";
+                forgiveResponse.classList.add("show");
+            });
+
+            /* ==========================================================
+               23. RAF LOOP
+               ========================================================== */
+            let lastT = performance.now();
+
+            function loop(now) {
+                const dt = Math.min(0.05, (now - lastT) / 1000);
+                lastT = now;
+                const t = now / 1000;
+
+                if (!reduceMotion) {
+                    updateFlowers(dt, t);
+                }
+
+                drawFX(dt, t);
+                requestAnimationFrame(loop);
+            }
+
+            requestAnimationFrame(loop);
+
+            // Initial rect measure after layout
+            setTimeout(measureRect, 200);
+            setTimeout(measureRect, 800);
+
         })();
     </script>
 </body>
